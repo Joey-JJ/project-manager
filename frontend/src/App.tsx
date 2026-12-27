@@ -2,18 +2,18 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import { api } from '@/shared/api/client'
 import './App.css'
 
-function App() {
+export function App() {
   const [result, setResult] = useState<string>()
   const [loading, setLoading] = useState(false)
 
   async function callApi() {
     setLoading(true)
     try {
-      const response = await fetch('/api/weatherforecast')
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      setResult(JSON.stringify(await response.json(), null, 2))
+      const forecast = await api.get<unknown>('/weatherforecast')
+      setResult(JSON.stringify(forecast, null, 2))
     } catch (error) {
       setResult(`Request failed: ${error instanceof Error ? error.message : error}`)
     } finally {
@@ -134,5 +134,3 @@ function App() {
     </>
   )
 }
-
-export default App
