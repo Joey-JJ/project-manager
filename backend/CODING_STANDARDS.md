@@ -66,6 +66,7 @@ public static class CreateTypeEndpoint
 ```
 
 - Routes start with `/api` and use plural nouns.
+- Every endpoint requires login by default. Only add `AllowAnonymous()` when a visitor really needs the endpoint.
 - Give every endpoint a name and declare its responses. The front end's types are generated from this.
 
 ## Handlers
@@ -97,7 +98,7 @@ public class CreateTypeHandler(AppDbContext db)
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
 - Never return a database class from the API.
-- Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api` (run `dotnet tool restore` once first).
+- Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api -o Common/Database/Migrations` (run `dotnet tool restore` once first), followed by `dotnet format`, because the generated code doesn't follow our style.
 - Always filter workspace data by workspace, so data can't leak between workspaces.
 
 ## Errors

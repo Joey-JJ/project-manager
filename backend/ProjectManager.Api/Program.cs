@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ProjectManager.Api.Common.Auth;
 using ProjectManager.Api.Common.Database;
 using ProjectManager.Api.Features.Health;
 
@@ -9,6 +10,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddValidation();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
+builder.Services.AddAuth(builder.Environment);
 
 builder.Services.AddHealthFeature();
 
@@ -19,13 +21,16 @@ app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 }
 else
 {
     // In development the front end reaches the API over http through the Vite proxy
     app.UseHttpsRedirection();
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapHealthFeature();
 
