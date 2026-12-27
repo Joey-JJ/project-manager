@@ -1,0 +1,22 @@
+# Shared rules. frontend/ and backend/ have their own .gitignore for stack-specific files.
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vs/
+*.swp
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+appsettings.Local.json
+.claude/settings.local.json
+
+# Logs
+*.log
