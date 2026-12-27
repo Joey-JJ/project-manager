@@ -1,0 +1,143 @@
+# Back-end coding standards
+
+ASP.NET Web API on .NET 10, using minimal APIs and EF Core. The front end has [its own standards](../frontend/CODING_STANDARDS.md).
+
+The code in this document shows the pattern to follow. It isn't necessarily in the codebase yet.
+
+## Structure
+
+We use vertical slices: code is grouped by use case, not by technical layer.
+
+```
+ProjectManager.Api/
+  Features/
+    Types/
+      CreateType/
+        CreateTypeEndpoint.cs    route and HTTP response
+        CreateTypeHandler.cs     the use case
+        CreateTypeContracts.cs   request, command and response
+      GetTypes/
+  Domain/                        shared model and rule logic
+  Common/                        results, errors, auth, database setup
+  Program.cs                     startup only
+```
+
+- One folder per use case, named after what it does: `CreateType`, `GetTypes`, `DeleteProperty`.
+- Slices never use code from another slice. A little duplication between slices is fine.
+- `Domain/` holds logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in.
+- `Common/` holds technical code only, never business logic.
+- Nothing may be specific to one industry or use case. That belongs in the user's own model.
+
+Use the terms from [the V1 scope](../docs/mvp.md): type, property, relationship, entity, rule. In C#, a user-defined type is called `EntityType`, because `Type` clashes with `System.Type`.
+
+## Commands and queries
+
+Every use case is one of these:
+
+- A **command** changes data. It returns only what the caller needs, such as the new ID.
+- A **query** only reads and never changes anything.
+
+Both have their own handler. They share one database.
+
+## Endpoints
+
+An endpoint reads the request, calls its handler and turns the result into an HTTP response. It contains no business logic and no database access.
+
+```csharp
+public static class CreateTypeEndpoint
+{
+    public static void MapCreateType(this IEndpointRouteBuilder app) =>
+        app.MapPost("/api/workspaces/{workspaceId:guid}/types", async (
+                Guid workspaceId,
+                CreateTypeRequest request,
+                CreateTypeHandler handler,
+                CancellationToken ct) =>
+            {
+                var command = new CreateTypeCommand(workspaceId, request.Name, request.Description);
+                var result = await handler.Handle(command, ct);
+                return result.ToHttpResult();
+            })
+            .WithName("CreateType")
+            .Produces<CreateTypeResponse>()
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status409Conflict);
+}
+```
+
+- Routes start with `/api` and use plural nouns.
+- Give every endpoint a name and declare its responses. The front end's types are generated from this.
+
+## Handlers
+
+Handlers are plain classes, injected straight into the endpoint. We don't use MediatR or a similar library.
+
+```csharp
+public class CreateTypeHandler(AppDbContext db)
+{
+    public async Task<Result<CreateTypeResponse>> Handle(CreateTypeCommand command, CancellationToken ct)
+    {
+        var nameTaken = await db.EntityTypes.AnyAsync(
+            t => t.WorkspaceId == command.WorkspaceId && t.Name == command.Name, ct);
+
+        if (nameTaken)
+            return Error.Conflict("A type with this name already exists.");
+
+        var type = new EntityType(command.WorkspaceId, command.Name, command.Description);
+        db.EntityTypes.Add(type);
+        await db.SaveChangesAsync(ct);
+
+        return new CreateTypeResponse(type.Id);
+    }
+}
+```
+
+## Data access
+
+- Handlers use `AppDbContext` directly. We don't add repositories.
+- Queries use `AsNoTracking()` and select straight into a response object.
+- Never return a database entity from the API.
+- Always filter workspace data by workspace, so data can't leak between workspaces.
+
+## Errors
+
+- Handlers return `Result<T>` for failures we expect. Exceptions are for bugs and outages.
+- `Result<T>` and `Error` are our own small types in `Common/`. Handlers don't know about HTTP status codes.
+- `ToHttpResult()` is the only place that turns errors into responses, always as `ProblemDetails`:
+
+| Error | Status |
+|---|---|
+| Validation | 400 |
+| Forbidden | 403 |
+| Not found | 404 |
+| Conflict | 409 |
+
+- One global exception handler logs unexpected exceptions and returns a generic 500. Don't catch exceptions just to log them.
+- **A gap in the user's information is not an error.** If a rule isn't met, the save still succeeds and the gap shows up under "What's missing".
+
+## Validation
+
+| What | Where |
+|---|---|
+| Required fields, lengths, ranges | Attributes on the request, checked by .NET's built-in validation |
+| Checks that need data, such as a unique name | The handler |
+| Values of user-defined properties | Shared code in `Domain/` |
+
+```csharp
+public record CreateTypeRequest(
+    [Required, MaxLength(100)] string Name,
+    [MaxLength(500)] string? Description);
+```
+
+## Code style
+
+- Nullable reference types stay on. Don't silence warnings with `!` without a comment explaining why it's safe.
+- Warnings are treated as errors.
+- Async methods take a `CancellationToken` and pass it on.
+- Use records for requests, commands, queries and responses.
+- One public type per file, except in a slice's `Contracts` file.
+- Comments explain why, not what.
+- `dotnet build` and `dotnet format --verify-no-changes` pass before every commit.
+
+## Testing
+
+We add automated tests after the MVP. Until then, check each acceptance criterion by hand in the running app before ticking it off in the issue.

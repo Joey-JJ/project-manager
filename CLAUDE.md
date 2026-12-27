@@ -22,3 +22,16 @@ When you pick up an issue, keep it up to date:
 ## Stack
 
 We'll use a client-server architecture. React front-end (TypeScript) with an ASP.NET api.
+
+## Coding standards
+
+Read the relevant file before writing or reviewing code, and follow it:
+
+- Back end: [backend/CODING_STANDARDS.md](backend/CODING_STANDARDS.md)
+- Front end: [frontend/CODING_STANDARDS.md](frontend/CODING_STANDARDS.md)
+
+If a standard doesn't work in practice, discuss it and update the file instead of quietly deviating from it.
+
+The compiler, linters and GitHub Actions check part of these standards. Fix what they report; don't switch a rule off to get code through.
+
+Commits are small, with one logical change each and a short message in the imperative ("Add type list").
