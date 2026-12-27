@@ -27,7 +27,7 @@ ProjectManager.Api/
 - Slices never use code from another slice. A little duplication between slices is fine.
 - `Domain/` holds logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in.
 - `Common/` holds technical code only, never business logic.
-- Nothing may be specific to one industry or use case. That belongs in the user's own model.
+- Nothing may be specific to one industry or use case. That belongs in the workspace's model.
 
 Use the terms from [the glossary](../docs/glossary.md). In C#, write `EntityType` in full, because `Type` clashes with `System.Type`.
 
@@ -103,7 +103,7 @@ public class CreateTypeHandler(AppDbContext db)
 ## Errors
 
 - Handlers return `Result<T>` for failures we expect. Exceptions are for bugs and outages.
-- `Result<T>` and `Error` are our own small types in `Common/`. Handlers don't know about HTTP status codes.
+- `Result<T>` and `Error` are our own small classes in `Common/`. Handlers don't know about HTTP status codes.
 - `ToHttpResult()` is the only place that turns errors into responses, always as `ProblemDetails`:
 
 | Error | Status |
@@ -114,7 +114,7 @@ public class CreateTypeHandler(AppDbContext db)
 | Conflict | 409 |
 
 - One global exception handler logs unexpected exceptions and returns a generic 500. Don't catch exceptions just to log them.
-- **A gap in the user's information is not an error.** If a rule isn't met, the save still succeeds and the gap shows up under "What's missing".
+- **A gap is not an error.** If a rule isn't met, the save still succeeds and the gap shows up under "What's missing".
 
 ## Validation
 
@@ -122,7 +122,7 @@ public class CreateTypeHandler(AppDbContext db)
 |---|---|
 | Required fields, lengths, ranges | Attributes on the request, checked by .NET's built-in validation |
 | Checks that need data, such as a unique name | The handler |
-| Values of user-defined properties | Shared code in `Domain/` |
+| Values of an entity's properties | Shared code in `Domain/` |
 
 ```csharp
 public record CreateTypeRequest(

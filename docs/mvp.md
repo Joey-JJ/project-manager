@@ -44,7 +44,7 @@ All screens are generated from the model:
 
 - **List** per type, with sorting and filtering
 - **Form** to create and edit entities. Every entity has a built-in name, the only information that's required to save.
-- **Detail page** showing the entity's properties, its gaps, and related entities in both directions
+- **Detail page** showing the entity's properties, its gaps, and linked entities in both directions
 - **Board** for any type with a choice property, with cards that can be dragged between columns
 - **"What's missing" overview** of all gaps in the workspace, grouped by type and linking to each entity
 
