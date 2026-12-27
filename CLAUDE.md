@@ -35,3 +35,12 @@ If a standard doesn't work in practice, discuss it and update the file instead o
 The compiler, linters and GitHub Actions check part of these standards. Fix what they report; don't switch a rule off to get code through.
 
 Commits are small, with one logical change each and a short message in the imperative ("Add type list").
+
+## Pull requests
+
+`main` is protected: every change goes through a pull request, and the `backend` and `frontend` checks must pass before it can be merged.
+
+- Start a branch from an up-to-date `main`, named after the change, such as `feature/create-type` or `fix/login-error`.
+- Keep a pull request to one issue or one logical change, and link the issue it belongs to.
+- If a check fails, fix the cause. Don't weaken or skip the check.
+- If `main` has moved on, update the branch before merging.
