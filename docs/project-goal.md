@@ -6,7 +6,7 @@
 
 Build a platform where any business can model its own information, then run its work on top of that model.
 
-Users define their own **types** (such as *Permit* or *Candidate*), the **properties** those types have, and the **relationships** between them. Nothing about a specific industry is built in. Project management is the first use we want to prove, but the same platform should work as a CRM or something else entirely, purely through configuration.
+Modellers define their own **types** (such as *Permit* or *Candidate*), the **properties** those types have, and the **relationships** between them. Nothing about a specific industry is built in. Project management is the first use we want to prove, but the same platform should work as a CRM or something else entirely, purely through configuration.
 
 ## The problem
 
@@ -23,7 +23,7 @@ The main inspiration is Relatics, which takes a similar model-first approach to 
 Businesses whose work doesn't fit a standard tool. Within a business, we expect two roles:
 
 - **Modellers** set up the types, properties, relationships and rules.
-- **Users** do their daily work in the resulting system.
+- **Contributors** do their daily work in the resulting system.
 
 We use three very different businesses to check that the platform is generic enough:
 
@@ -37,7 +37,7 @@ We use three very different businesses to check that the platform is generic eno
 
 - **Configuration, not code.** Fitting a new business should never require a code change.
 - **Usable as soon as it's modelled.** Lists, forms and detail pages are generated from the model.
-- **Show gaps, don't block work.** Real work is often incomplete, so missing information is reported and doesn't prevent saving.
+- **Show gaps, don't block work.** Real work is often incomplete, so missing information is reported and doesn't prevent saving. Only an entity's name is required.
 
 ## Why we're building it
 

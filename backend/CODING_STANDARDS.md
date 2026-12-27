@@ -29,7 +29,7 @@ ProjectManager.Api/
 - `Common/` holds technical code only, never business logic.
 - Nothing may be specific to one industry or use case. That belongs in the user's own model.
 
-Use the terms from [the V1 scope](../docs/mvp.md): type, property, relationship, entity, rule. In C#, a user-defined type is called `EntityType`, because `Type` clashes with `System.Type`.
+Use the terms from [the glossary](../docs/glossary.md). In C#, write `EntityType` in full, because `Type` clashes with `System.Type`.
 
 ## Commands and queries
 
@@ -96,7 +96,7 @@ public class CreateTypeHandler(AppDbContext db)
 
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
-- Never return a database entity from the API.
+- Never return a database class from the API.
 - Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api` (run `dotnet tool restore` once first).
 - Always filter workspace data by workspace, so data can't leak between workspaces.
 

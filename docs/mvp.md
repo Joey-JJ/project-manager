@@ -1,6 +1,6 @@
 # V1 scope
 
-What the first version contains, and when it's done. See [project-goal.md](project-goal.md) for the overall goal.
+What the first version contains, and when it's done. See [project-goal.md](project-goal.md) for the overall goal and [glossary.md](glossary.md) for the terms.
 
 ## What V1 proves
 
@@ -17,7 +17,7 @@ Three very different businesses can each model their work on the same platform, 
 ### Workspaces and members
 
 - Users log in with an account and can create workspaces. Each workspace has its own model and data, separate from the others.
-- There are two roles: a **modeller** can change the model, a **user** can only work with the data. Whoever creates a workspace is its modeller.
+- There are two roles: a **modeller** can change the model, a **contributor** can only work with the data. Whoever creates a workspace is its modeller.
 - Modellers add members by email address. The person must already have an account.
 
 ### Modelling
@@ -25,7 +25,7 @@ Three very different businesses can each model their work on the same platform, 
 - New workspaces start empty.
 - Modellers manage types, properties, relationships and rules through settings screens.
 - Property types: text, long text, number, date, yes/no, choice and person (a workspace member).
-- Relationships are named and connect two types.
+- Relationships are named and connect two types, or a type to itself. An optional inverse name says how the relationship reads from the other side.
 - Everything can be added, renamed or deleted, also when there's already data. Deleting shows a warning with what will be lost.
 
 ### Rules
@@ -43,7 +43,7 @@ Rules report gaps and never block saving. Values must still fit their property t
 All screens are generated from the model:
 
 - **List** per type, with sorting and filtering
-- **Form** to create and edit entities
+- **Form** to create and edit entities. Every entity has a built-in name, the only information that's required to save.
 - **Detail page** showing the entity's properties, its gaps, and related entities in both directions
 - **Board** for any type with a choice property, with cards that can be dragged between columns
 - **"What's missing" overview** of all gaps in the workspace, grouped by type and linking to each entity
@@ -53,7 +53,7 @@ All screens are generated from the model:
 V1 is live online, and all of this works there:
 
 1. A modeller can build each of the three setups from an empty workspace, using only the UI.
-2. A second person can join as a user and work with the data, but not change the model.
+2. A second person can join as a contributor and work with the data, but not change the model.
 3. Every gap in the table above shows up in "What's missing", and disappears once it's fixed.
 4. Each setup has a working board.
 5. Someone who hasn't seen the app before can build one of the setups without help.

@@ -8,6 +8,19 @@ See [docs/project-goal.md](docs/project-goal.md) for the full goal, audience and
 
 See [docs/mvp.md](docs/mvp.md) for what the first version (V1) contains, what's out of scope and when it's done.
 
+## Domain language
+
+[docs/glossary.md](docs/glossary.md) defines the terms of this project, and is binding for everyone working on it, including every agent:
+
+- Use the terms exactly as defined, in code, screens, docs, issues, commits and conversation.
+- Don't introduce synonyms or give a term a second meaning.
+- If a term is missing or doesn't fit, discuss it with the user and update the glossary before using a new one.
+- When handing work to another agent, tell it to read the glossary first.
+
+The full glossary is loaded here:
+
+@docs/glossary.md
+
 ## Issues
 
 The V1 work is tracked in [GitHub issues](https://github.com/Joey-JJ/project-manager/issues) under the "V1" milestone. Issues describe functionality only; technical details are worked out when an issue is picked up.
