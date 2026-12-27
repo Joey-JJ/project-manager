@@ -21,13 +21,14 @@ function reviewFile(name) {
   return join(folder, name)
 }
 
-// Leaves out heredocs and quoted text, because they can mention the command without running it.
+// Leaves out heredocs, comments and quoted text, because they can mention the command without running it.
 // Quoted text stays if it can be a folder or branch, or if it contains a command that does run: "$(...)".
 function withoutText(command) {
   return command
     .replace(/<<-?\s*(['"]?)(\w+)\1[\s\S]*?\n\s*\2(?=\s|\)|$)/g, '')
-    .replace(/"((?:\\.|[^"\\])*)"|'([^']*)'/g, (_, double, single) => {
+    .replace(/"((?:\\.|[^"\\])*)"|'([^']*)'|(?<=^|\s)#.*/g, (_, double, single) => {
       const text = double ?? single
+      if (text === undefined) return '' // A comment
       return /^[\w./~:@-]+$/.test(text) || double?.includes('$(') ? text : '""'
     })
 }
@@ -37,7 +38,7 @@ const commandStart = String.raw`(?:^|[;&|]|\$\()[\s(]*(?:(?:\w+=\S*|env|then|do)
 const restOfCommand = String.raw`([^;&|\n]*(?:\\\n[^;&|\n]*)*)`
 const createCommand = new RegExp(String.raw`${commandStart}gh\s+${flags}pr\s+${flags}(?:create|new)\b${restOfCommand}`, 'm')
 const changesHead = new RegExp(
-  String.raw`${commandStart}git\s+${flags}(?:am|checkout|cherry-pick|commit|merge|pull|rebase|reset|revert|switch)\b`,
+  String.raw`${commandStart}git\s+${flags}(?:am|checkout|cherry-pick|commit|merge|pull|rebase|reset|revert|switch)(?![\w-])`,
   'm',
 )
 
