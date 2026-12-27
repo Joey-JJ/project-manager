@@ -19,7 +19,15 @@ Gaps are the exception: the app works them out, and nobody enters them.
 
 ### User
 
-Anyone with an account. This is not a role.
+Anyone with an account. This is not a role. Someone who isn't logged in is a visitor.
+
+### Full name
+
+How a user is shown to other people, such as "Sam de Vries". It doesn't have to be unique. Don't shorten it to "name", because that belongs to entities.
+
+### Username
+
+The unique text a user can log in with, instead of their email address. It never contains an @.
 
 ### Workspace
 
