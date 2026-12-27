@@ -23,10 +23,19 @@ async function toApiError(response: Response) {
   return new ApiError(response.status, message, toFieldErrors(problem.errors))
 }
 
+async function send(method: string, path: string, body?: unknown) {
+  const response = await fetch(`/api${path}`, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!response.ok) throw await toApiError(response)
+  // Commands without a result answer 204, which has no body
+  return response.status === 204 ? undefined : response.json()
+}
+
 export const api = {
-  async get<T>(path: string): Promise<T> {
-    const response = await fetch(`/api${path}`)
-    if (!response.ok) throw await toApiError(response)
-    return response.json() as Promise<T>
-  },
+  get: <T>(path: string) => send('GET', path) as Promise<T>,
+  post: <T = void>(path: string, body: unknown) => send('POST', path, body) as Promise<T>,
+  delete: <T = void>(path: string) => send('DELETE', path) as Promise<T>,
 }
