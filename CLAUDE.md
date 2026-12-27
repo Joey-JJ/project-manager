@@ -8,6 +8,8 @@ See [docs/project-goal.md](docs/project-goal.md) for the full goal, audience and
 
 See [docs/mvp.md](docs/mvp.md) for what the first version (V1) contains, what's out of scope and when it's done.
 
+See [docs/glossary.md](docs/glossary.md) for the domain terms. Use them exactly as defined there in code, docs and issues. If a term is missing or unclear, discuss it and update the glossary first.
+
 ## Issues
 
 The V1 work is tracked in [GitHub issues](https://github.com/Joey-JJ/project-manager/issues) under the "V1" milestone. Issues describe functionality only; technical details are worked out when an issue is picked up.

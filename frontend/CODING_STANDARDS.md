@@ -22,6 +22,7 @@ src/
   App.tsx            providers and routes
 ```
 
+- Use the terms from [the glossary](../docs/glossary.md).
 - Features don't import from each other.
 - Import shared code through the alias (`@/shared/...`), and files within the same feature through a relative path.
 - Code moves to `shared/` only when a second feature needs it.
