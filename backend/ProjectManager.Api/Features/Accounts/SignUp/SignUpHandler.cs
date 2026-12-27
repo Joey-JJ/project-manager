@@ -8,12 +8,7 @@ public class SignUpHandler(UserManager<User> userManager, SignInManager<User> si
 {
     public async Task<Result<Done>> Handle(SignUpCommand command)
     {
-        var user = new User
-        {
-            FullName = command.FullName.Trim(),
-            UserName = command.Username,
-            Email = command.Email,
-        };
+        var user = new User(command.FullName, command.Username, command.Email);
 
         var result = await userManager.CreateAsync(user, command.Password);
         if (!result.Succeeded)
