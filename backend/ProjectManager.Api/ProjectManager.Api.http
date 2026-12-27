@@ -1,6 +1,6 @@
 @ProjectManager.Api_HostAddress = http://localhost:5205
 
-GET {{ProjectManager.Api_HostAddress}}/api/weatherforecast/
+GET {{ProjectManager.Api_HostAddress}}/api/health
 Accept: application/json
 
 ###

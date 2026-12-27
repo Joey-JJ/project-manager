@@ -2,7 +2,7 @@
 
 React with TypeScript, built with Vite. The back end has [its own standards](../backend/CODING_STANDARDS.md).
 
-The code in this document shows the pattern to follow. It isn't necessarily in the codebase yet.
+The code in this document shows the pattern to follow. `features/health` is a small working example.
 
 ## Structure
 
@@ -18,6 +18,7 @@ src/
   shared/
     api/             API client and generated types
     ui/              base components (shadcn/ui)
+    lib/             small helpers
   App.tsx            providers and routes
 ```
 
@@ -65,10 +66,10 @@ export function useCreateType(workspaceId: string) {
 - Request and response types are generated from the back end's OpenAPI description. Never write them by hand or edit the generated file.
 - When the API changes, regenerate the types and commit them together with the change.
 
-The generator, `openapi-typescript`, doesn't support TypeScript 7 yet, so don't install it as a dependency. Run it separately with its own TypeScript 5, while the back end is running:
+The generator, `openapi-typescript`, doesn't support TypeScript 7 yet, so don't install it as a dependency. This script runs it separately with its own TypeScript 5. The back end has to be running:
 
 ```sh
-npx -y -p typescript@5 -p openapi-typescript@7.13.0 openapi-typescript http://localhost:5205/openapi/v1.json -o src/shared/api/schema.ts
+npm run generate-api
 ```
 
 ## State
@@ -99,7 +100,8 @@ npx -y -p typescript@5 -p openapi-typescript@7.13.0 openapi-typescript http://lo
 ## Styling
 
 - Use Tailwind CSS. Don't add CSS files, apart from the global one with the theme.
-- Use the base components in `shared/ui/` instead of building your own button, input or dialog.
+- Add base components with `npx shadcn@latest add <name>`. They go into `shared/ui/`.
+- Use those instead of building your own button, input or dialog.
 - Colours and spacing come from the theme, with no one-off values.
 - Everything works with a keyboard, and every input has a label.
 

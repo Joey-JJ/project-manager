@@ -21,7 +21,7 @@ When you pick up an issue, keep it up to date:
 
 ## Stack
 
-We'll use a client-server architecture. React front-end (TypeScript) with an ASP.NET api.
+We'll use a client-server architecture. React front-end (TypeScript) with an ASP.NET api and a PostgreSQL database. See [README.md](README.md) for how to run it.
 
 ## Coding standards
 

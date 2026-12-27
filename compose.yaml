@@ -1,0 +1,23 @@
+name: project-manager
+
+services:
+  database:
+    image: postgres:18-alpine
+    ports:
+      # Local only, and not 5432 so it can run next to other PostgreSQL servers
+      - "127.0.0.1:5433:5432"
+    environment:
+      # For local development only
+      POSTGRES_DB: project_manager
+      POSTGRES_USER: project_manager
+      POSTGRES_PASSWORD: local-development
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U project_manager"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  database:

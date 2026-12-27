@@ -1,8 +1,8 @@
 # Back-end coding standards
 
-ASP.NET Web API on .NET 10, using minimal APIs and EF Core. The front end has [its own standards](../frontend/CODING_STANDARDS.md).
+ASP.NET Web API on .NET 10, using minimal APIs, EF Core and PostgreSQL. The front end has [its own standards](../frontend/CODING_STANDARDS.md).
 
-The code in this document shows the pattern to follow. It isn't necessarily in the codebase yet.
+The code in this document shows the pattern to follow. `Features/Health` is a small working example.
 
 ## Structure
 
@@ -12,6 +12,7 @@ We use vertical slices: code is grouped by use case, not by technical layer.
 ProjectManager.Api/
   Features/
     Types/
+      TypesFeature.cs            registers the feature's handlers and endpoints
       CreateType/
         CreateTypeEndpoint.cs    route and HTTP response
         CreateTypeHandler.cs     the use case
@@ -96,6 +97,7 @@ public class CreateTypeHandler(AppDbContext db)
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
 - Never return a database entity from the API.
+- Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api` (run `dotnet tool restore` once first).
 - Always filter workspace data by workspace, so data can't leak between workspaces.
 
 ## Errors
