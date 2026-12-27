@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router'
+import { UserMenu } from '@/features/accounts/components/UserMenu'
 import { ConnectionStatus } from '@/features/health/components/ConnectionStatus'
 
 export function AppLayout() {
@@ -8,7 +9,10 @@ export function AppLayout() {
         <Link to="/" className="font-semibold">
           Project manager
         </Link>
-        <ConnectionStatus />
+        <div className="flex items-center gap-6">
+          <ConnectionStatus />
+          <UserMenu />
+        </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <Outlet />
