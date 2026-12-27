@@ -56,5 +56,6 @@ Commits are small, with one logical change each and a short message in the imper
 - Start a branch from an up-to-date `main`, named after the change, such as `feature/create-type` or `fix/login-error`.
 - Keep a pull request to one issue or one logical change, and link the issue it belongs to.
 - If a change is visible on screen, show it in the description with screenshots, or a recording if it's about movement. Take the "before" ones when you start, and use previews for new screens. The [before-and-after](https://github.com/vercel-labs/before-and-after) skill adds them. Only show made-up data.
+- Before creating a pull request, always have a fresh subagent review the change. Tell it the goal and which standards apply, but not your own verdict. Fix the problems it finds, and tell the user about any you leave as they are.
 - If a check fails, fix the cause. Don't weaken or skip the check.
 - If `main` has moved on, update the branch before merging.
