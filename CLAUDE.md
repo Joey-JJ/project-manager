@@ -6,6 +6,19 @@ The key differentiator is that the model knows what's missing: relationships can
 
 See [docs/project-goal.md](docs/project-goal.md) for the full goal, audience and principles.
 
+See [docs/mvp.md](docs/mvp.md) for what the first version (V1) contains, what's out of scope and when it's done.
+
+## Issues
+
+The V1 work is tracked in [GitHub issues](https://github.com/Joey-JJ/project-manager/issues) under the "V1" milestone. Issues describe functionality only; technical details are worked out when an issue is picked up.
+
+When you pick up an issue, keep it up to date:
+
+- Check its dependencies first, and assign it when work starts.
+- Tick off acceptance criteria once they're met and verified.
+- Record important decisions and scope changes in the issue. If the V1 scope changes, update `docs/mvp.md` too.
+- Close it only when all acceptance criteria are met.
+
 ## Stack
 
 We'll use a client-server architecture. React front-end (TypeScript) with an ASP.NET api.
