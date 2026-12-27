@@ -26,7 +26,7 @@ src/
 - Features don't import from each other.
 - Import shared code through the alias (`@/shared/...`), and files within the same feature through a relative path.
 - Code moves to `shared/` only when a second feature needs it.
-- Nothing may be specific to one industry or use case. Screens are built from the user's own model.
+- Nothing may be specific to one industry or use case. Screens are built from the workspace's model.
 
 ## Server data
 
@@ -78,7 +78,7 @@ npm run generate-api
 | State | Where |
 |---|---|
 | Server data | TanStack Query |
-| Filters, selected view, open item | The URL, so links and the back button work |
+| Filters, selected view, open item | The URL, so URLs can be shared and the back button works |
 | Everything else | React state, as close as possible to where it's used |
 
 - We don't use a global state library.
