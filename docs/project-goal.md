@@ -14,7 +14,7 @@ Most business software comes with a fixed idea of how work is organised, so busi
 
 ## What makes it different
 
-**The model knows what's missing.** Relationships are named and can carry rules, such as "every *Phase* needs at least one approved *Permit*". The system uses those rules to show where information is incomplete.
+**The model knows what's missing.** Modellers define rules, such as "every *Phase* must have at least one *Permit* where *Status* is *Approved*". The system uses those rules to show the gaps.
 
 The main inspiration is Relatics, which takes a similar model-first approach to information in construction and infrastructure projects.
 
