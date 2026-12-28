@@ -1,5 +1,6 @@
 import { readRule, type ReadableRule } from '@/shared/model/readRule'
 import type { Relationship } from '@/shared/model/useRelationships'
+import { RuleParts } from './RuleParts'
 
 interface RuleSentenceProps {
   rule: ReadableRule
@@ -9,9 +10,5 @@ interface RuleSentenceProps {
 
 /** A rule as a sentence in which the names from the workspace stand out. */
 export function RuleSentence({ rule, relationships }: RuleSentenceProps) {
-  return readRule(rule, relationships).map((part, index) => (
-    <span key={index} className={part.isName ? 'font-medium' : undefined}>
-      {part.text}
-    </span>
-  ))
+  return <RuleParts parts={readRule(rule, relationships)} />
 }

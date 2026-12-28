@@ -59,10 +59,10 @@ export function readRequiredLink(
   ]
 }
 
-/** A rule as a sentence, such as "Every Phase must have at least one Permit where Status is Approved". */
-export function readRule(rule: ReadableRule, relationships: Relationship[]): RulePart[] {
-  const { typeName, property, relationship, condition } = rule
-  const parts = [words('Every '), name(typeName), words(' must have ')]
+/** What a rule requires, such as "at least one Permit where Status is Approved". */
+function readRequirement(rule: ReadableRule, relationships: Relationship[]): RulePart[] {
+  const { property, relationship, condition } = rule
+  const parts: RulePart[] = []
 
   if (property) parts.push(name(property.name))
   if (relationship) parts.push(...readRequiredLink(relationship, relationship.side, relationships))
@@ -72,6 +72,26 @@ export function readRule(rule: ReadableRule, relationships: Relationship[]): Rul
   }
 
   return parts
+}
+
+/** A rule as a sentence, such as "Every Phase must have at least one Permit where Status is Approved". */
+export function readRule(rule: ReadableRule, relationships: Relationship[]): RulePart[] {
+  return [
+    words('Every '),
+    name(rule.typeName),
+    words(' must have '),
+    ...readRequirement(rule, relationships),
+  ]
+}
+
+/**
+ * What an entity still needs to meet a rule, such as "Needs a value for Expiry date" or "Needs at least one Permit
+ * where Status is Approved".
+ */
+export function readGap(rule: ReadableRule, relationships: Relationship[]): RulePart[] {
+  // Without "a value for", a property such as "Site visit needed" doesn't read well
+  const needs = rule.property ? 'Needs a value for ' : 'Needs '
+  return [words(needs), ...readRequirement(rule, relationships)]
 }
 
 /** The same sentence as plain text, for labels and titles. */
