@@ -8,6 +8,7 @@ import { Button } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useRenameType } from './api/useRenameType'
 import { CreatePropertyDialog } from './components/CreatePropertyDialog'
+import { DeleteTypeDialog } from './components/DeleteTypeDialog'
 import { NameDialog } from './components/NameDialog'
 import { PropertyListItem } from './components/PropertyListItem'
 
@@ -28,17 +29,20 @@ export function TypePage() {
       <UpLink to={typesPath}>All types</UpLink>
       <div className="flex items-start justify-between gap-4">
         <h1 className="min-w-0 text-2xl font-semibold wrap-anywhere">{type.name}</h1>
-        <NameDialog
-          trigger={
-            <Button variant="outline" size="lg">
-              Rename type
-            </Button>
-          }
-          title={`Rename ${type.name}`}
-          submitLabel="Rename"
-          name={type.name}
-          onSubmit={renameType.mutateAsync}
-        />
+        <div className="flex shrink-0 gap-2">
+          <NameDialog
+            trigger={
+              <Button variant="outline" size="lg">
+                Rename type
+              </Button>
+            }
+            title={`Rename ${type.name}`}
+            submitLabel="Rename"
+            name={type.name}
+            onSubmit={renameType.mutateAsync}
+          />
+          <DeleteTypeDialog workspaceId={workspaceId} typeId={typeId} name={type.name} />
+        </div>
       </div>
       <section aria-labelledby="properties" className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-4">
@@ -62,6 +66,7 @@ export function TypePage() {
                 key={property.id}
                 workspaceId={workspaceId}
                 typeId={typeId}
+                typeName={type.name}
                 property={property}
               />
             ))}

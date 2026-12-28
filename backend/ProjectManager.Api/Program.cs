@@ -22,7 +22,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.Converters.Add(
         new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false));
-    // Otherwise a number can also be sent as text, so the front end's types can't tell which one it gets
+    // By default a number can also be sent as text, which the front end's types would then have to allow for
     options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
 });
 builder.Services.AddDbContext<AppDbContext>(options =>

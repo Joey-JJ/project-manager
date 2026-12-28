@@ -2,6 +2,7 @@ import { useParams } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -12,7 +13,6 @@ import { ListFilters } from './components/ListFilters'
 import { TypeHeader } from './components/TypeHeader'
 import { containsText, matchesFilter } from './filters'
 import { sortEntities } from './sorting'
-import { typeNameInSentence } from './typeNameInSentence'
 import { nameColumn, useListView } from './useListView'
 
 /** The list of all entities of a type, with a column and a filter for each of its properties. */
@@ -22,7 +22,7 @@ export function EntitiesPage() {
   const typeQuery = useType(workspaceId, typeId)
   const membersQuery = useMembers(workspaceId)
   const entitiesQuery = useEntities(workspaceId, typeId)
-  const view = useListView()
+  const view = useListView(typeQuery.data?.properties)
 
   if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />

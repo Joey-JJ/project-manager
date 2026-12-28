@@ -119,6 +119,10 @@ The entity has nothing filled in for a property. This is always allowed, and onl
 
 A connection between two entities, based on a relationship. Two entities can be linked only once per relationship in the same direction. An entity can have any number of links. For a web address, say "URL".
 
+### Losses
+
+Everything that is deleted along with a part of the model, such as the values of a property and the rules that use it. The app works them out when a modeller is about to delete that part. Mostly a word for the code: on screen, say what is deleted.
+
 ## What's missing
 
 ### Gap
