@@ -10,6 +10,7 @@ import { CreateEntityPage } from '@/features/entities/CreateEntityPage'
 import { EditEntityPage } from '@/features/entities/EditEntityPage'
 import { EntitiesPage } from '@/features/entities/EntitiesPage'
 import { EntityPage } from '@/features/entities/EntityPage'
+import { WhatsMissingPage } from '@/features/gaps/WhatsMissingPage'
 import { MembersPage } from '@/features/members/MembersPage'
 import { RelationshipsPage } from '@/features/relationships/RelationshipsPage'
 import { RulesPage } from '@/features/rules/RulesPage'
@@ -61,6 +62,7 @@ const router = createBrowserRouter([
                 element: <WorkspaceLayout />,
                 children: [
                   { index: true, element: <WorkspacePage /> },
+                  { path: 'whats-missing', element: <WhatsMissingPage /> },
                   { path: 'types/:typeId', element: <EntitiesPage /> },
                   { path: 'types/:typeId/board', element: <BoardPage /> },
                   { path: 'types/:typeId/entities/new', element: <CreateEntityPage /> },
