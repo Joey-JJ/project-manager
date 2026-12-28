@@ -11,12 +11,12 @@ interface EntityGapsProps {
   relationships: Relationship[]
 }
 
-/** What one entity still needs, or that it's complete. */
+/** The gaps of one entity, or that it's complete. */
 export function EntityGaps({ typeName, unmetRules, relationships }: EntityGapsProps) {
   return (
     <section aria-labelledby="gaps" className="flex flex-col gap-4">
       <h2 id="gaps" className="text-lg font-semibold">
-        What's missing
+        Gaps
       </h2>
       {unmetRules.length > 0 ? (
         <div className="rounded-lg bg-gap/50 px-4 py-3">
@@ -25,7 +25,7 @@ export function EntityGaps({ typeName, unmetRules, relationships }: EntityGapsPr
       ) : (
         <p className="flex items-center gap-2 text-muted-foreground">
           <CircleCheckIcon aria-hidden className="size-4 shrink-0" />
-          <span className="min-w-0 wrap-anywhere">Nothing, this {typeName} is complete.</span>
+          <span className="min-w-0 wrap-anywhere">This {typeName} is complete.</span>
         </p>
       )}
     </section>
