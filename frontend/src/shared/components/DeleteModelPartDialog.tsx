@@ -45,20 +45,21 @@ export function DeleteModelPartDialog({
     >
       {isLoaded ? (
         <div className="flex flex-col gap-3">
-          <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
+          {/* The border shows that a long warning goes on. The height leaves room for the buttons in a low window. */}
+          <div className="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto rounded-lg border p-3">
             {children}
             <LossList title="Rules that are deleted too">
               {data.rules.map((rule) => (
                 <RuleSentence key={rule.id} rule={rule} relationships={data.relationships} />
               ))}
             </LossList>
-            {!children && data.rules.length === 0 && <p>{nothingLost} Nothing else is lost.</p>}
+            {!children && data.rules.length === 0 && <p>{nothingLost} Nothing else is deleted.</p>}
           </div>
           <p>You can't undo this.</p>
         </div>
       ) : (
         <p role={error && !isFetching ? 'alert' : 'status'}>
-          {error && !isFetching ? getErrorMessage(error) : 'Checking what will be lost…'}
+          {error && !isFetching ? getErrorMessage(error) : 'Checking what will be deleted…'}
         </p>
       )}
     </ConfirmDialog>

@@ -57,7 +57,7 @@ export function DeleteTypeDialog({ workspaceId, typeId, name }: DeleteTypeDialog
               This deletes every link based on its relationships
             </LossCount>
           )}
-          <LostNames title="Properties that are deleted too" names={data.propertyNames} />
+          <LostNames title="Properties that are deleted too, with their options" names={data.propertyNames} />
           <LossList title="Relationships that are deleted too">
             {data.relationships
               .filter(({ id }) => data.relationshipIds.includes(id))
