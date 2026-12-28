@@ -8,17 +8,13 @@ public class DeleteRuleHandler(AppDbContext db)
 {
     public async Task<Result<Done>> Handle(DeleteRuleCommand command, CancellationToken ct)
     {
-        var rule = await db.Rules.SingleOrDefaultAsync(
-            r => r.Id == command.RuleId
-                && db.EntityTypes.Any(t => t.Id == r.EntityTypeId && t.WorkspaceId == command.WorkspaceId),
-            ct);
+        var deleted = await db.Rules
+            .Where(r => r.Id == command.RuleId
+                && db.EntityTypes.Any(t => t.Id == r.EntityTypeId && t.WorkspaceId == command.WorkspaceId))
+            .ExecuteDeleteAsync(ct);
 
-        if (rule is null)
-            return Error.NotFound("This rule doesn't exist.");
-
-        db.Rules.Remove(rule);
-        await db.SaveChangesAsync(ct);
-
-        return new Done();
+        return deleted == 0
+            ? Error.NotFound("This rule doesn't exist anymore.")
+            : new Done();
     }
 }

@@ -1,5 +1,5 @@
 import { Link, Outlet, useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { PageLayout } from '@/shared/components/PageLayout'
 import { CurrentWorkspaceContext } from '@/shared/workspace/useCurrentWorkspace'
@@ -11,7 +11,7 @@ export function RequireMember() {
   const { data: workspace, error, refetch } = useWorkspace(workspaceId)
 
   // Comes first, because someone can lose access to a workspace that was loaded before
-  if (error instanceof ApiError && error.status === 404) {
+  if (isNotFound(error)) {
     return (
       <PageLayout>
         <h1 className="text-2xl font-semibold">Workspace not found</h1>

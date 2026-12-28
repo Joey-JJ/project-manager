@@ -156,7 +156,9 @@ public class CreateTypeHandler(AppDbContext db)
 | Not found | 404 |
 | Conflict | 409 |
 
-- One global exception handler logs unexpected exceptions and returns a generic 500. Don't catch exceptions just to log them.
+- A request that can't be read, such as one with malformed JSON or an unknown enum value, gets a 400 before it reaches the handler.
+- `RefusedByDatabaseHandler` answers when the database refuses a change that a handler can't check for in advance: a 409 when another request changed the same thing at the same moment, and a 400 for text with a NUL character. It also logs a warning, because a mistake in our own code can look the same. So handlers still check whether a name is taken, for a clear message, but don't catch exceptions of the database. Endpoints don't declare these responses, because they can happen everywhere.
+- For any other exception, one global exception handler logs it and returns a generic 500. Don't catch exceptions just to log them.
 - **A gap is not an error.** If a rule isn't met, the save still succeeds and the gap shows up under "What's missing".
 
 ## Validation
@@ -169,8 +171,12 @@ public class CreateTypeHandler(AppDbContext db)
 
 ```csharp
 public record CreateTypeRequest(
-    [Required, MaxLength(EntityType.NameMaxLength)] string Name);
+    [Required(ErrorMessage = "Enter a name.")]
+    [MaxLength(EntityType.NameMaxLength, ErrorMessage = "Use at most {1} characters.")]
+    string Name);
 ```
+
+Put `[property: JsonRequired]` on an enum or ID that has to be sent. `[Required]` doesn't notice that it's missing, because it then has its default value.
 
 ## Code style
 

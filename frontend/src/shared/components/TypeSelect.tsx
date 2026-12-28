@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import type { components } from '@/shared/api/schema'
+import type { TypeListItem } from '@/shared/model/useTypes'
 import {
   Select,
   SelectContent,
@@ -13,7 +13,7 @@ interface TypeSelectProps {
   ref?: Ref<HTMLButtonElement>
   'aria-invalid'?: boolean
   'aria-describedby'?: string
-  types: components['schemas']['TypeListItem'][]
+  types: TypeListItem[]
   /** The ID of the chosen type, or empty. */
   value: string
   onChange: (typeId: string) => void

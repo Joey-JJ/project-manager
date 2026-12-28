@@ -1,16 +1,14 @@
 import { Controller, useWatch, type UseFormReturn } from 'react-hook-form'
-import type { components } from '@/shared/api/schema'
 import { TypeSelect } from '@/shared/components/TypeSelect'
 import { FieldLayout } from '@/shared/forms/FieldLayout'
 import { FormDialog } from '@/shared/forms/FormDialog'
+import type { TypeListItem } from '@/shared/model/useTypes'
 import { Button } from '@/shared/ui/button'
 import {
   useCreateRelationship,
   type CreateRelationshipRequest,
 } from '../api/useCreateRelationship'
 import { RelationshipNameFields } from './RelationshipNameFields'
-
-type TypeListItem = components['schemas']['TypeListItem']
 
 interface CreateRelationshipDialogProps {
   workspaceId: string

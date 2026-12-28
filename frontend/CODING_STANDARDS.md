@@ -63,7 +63,7 @@ export function useCreateType(workspaceId: string) {
 
 - One hook per file: `useQuery` for a back-end query, `useMutation` for a command.
 - Query keys follow the API route, from general to specific.
-- After a mutation, invalidate everything it affects. Adding a relationship also changes "What's missing", for example.
+- After a mutation, invalidate everything it affects. Adding a rule also changes "What's missing", for example.
 - Don't load data in `useEffect`.
 
 ## API client and types
@@ -94,7 +94,7 @@ npm run generate-api
 
 - Function components with named exports, one main component per file.
 - Pages load the data; smaller components get it through props.
-- Every page handles loading, errors and "nothing here yet".
+- Every page handles loading, errors and "nothing here yet". `LoadStatus` shows the first two for one query, and `QueriesStatus` for several.
 - Split a component when it does more than one job.
 
 ## Routing and forms

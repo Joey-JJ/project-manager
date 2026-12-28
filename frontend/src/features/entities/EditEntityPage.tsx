@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { UpLink } from '@/shared/components/UpLink'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
@@ -22,12 +22,12 @@ export function EditEntityPage() {
   const homePath = `/workspaces/${workspaceId}`
   const entityPath = `${homePath}/types/${typeId}/entities/${entityId}`
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={homePath} />
 
   const typeName = typeQuery.data && typeNameInSentence(typeQuery.data.name)
 
-  if (typeName && entityQuery.error instanceof ApiError && entityQuery.error.status === 404)
+  if (typeName && isNotFound(entityQuery.error))
     return <NotFoundMessage what={typeName} typesPath={homePath} />
 
   // The form keeps the values it starts with, so those can't be the ones from an earlier visit
@@ -38,13 +38,7 @@ export function EditEntityPage() {
     !entityQuery.data ||
     !entityQuery.isFetchedAfterMount
   ) {
-    const queries = [typeQuery, membersQuery, entityQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, membersQuery, entityQuery]} />
   }
 
   const type = typeQuery.data

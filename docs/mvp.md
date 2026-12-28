@@ -26,7 +26,7 @@ Three very different businesses can each model their work on the same platform, 
 - Modellers manage types, properties, relationships and rules through settings screens.
 - Property types: text, long text, number, date, yes/no, choice and person (a workspace member).
 - Relationships are named and connect two types, or a type to itself. An optional inverse name says how the relationship reads from the other side.
-- Everything can be added, renamed or deleted, also when there's already data. Deleting shows a warning with what will be lost.
+- Everything can be added, renamed or deleted, also when there's already data. Rules can be changed, and the options of a choice property can be put in another order. Deleting shows a warning with what will be lost.
 
 ### Rules
 

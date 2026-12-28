@@ -1,9 +1,9 @@
-import type { components } from '@/shared/api/schema'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { RuleSentence } from '@/shared/components/RuleSentence'
 import { readRule, toText } from '@/shared/model/readRule'
 import type { Relationship } from '@/shared/model/useRelationships'
 import type { Rule } from '@/shared/model/useRules'
+import type { TypeListItem } from '@/shared/model/useTypes'
 import { Button } from '@/shared/ui/button'
 import { useChangeRule } from '../api/useChangeRule'
 import { useDeleteRule } from '../api/useDeleteRule'
@@ -11,7 +11,7 @@ import { RuleDialog } from './RuleDialog'
 
 interface RuleListItemProps {
   workspaceId: string
-  types: components['schemas']['TypeListItem'][]
+  types: TypeListItem[]
   relationships: Relationship[]
   rule: Rule
 }

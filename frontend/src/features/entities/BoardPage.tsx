@@ -1,8 +1,8 @@
 import { useParams, useSearchParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { ModelHint } from '@/shared/components/ModelHint'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -22,17 +22,11 @@ export function BoardPage() {
   const typeQuery = useType(workspaceId, typeId)
   const entitiesQuery = useEntities(workspaceId, typeId)
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />
 
   if (!typeQuery.data || !entitiesQuery.data) {
-    const queries = [typeQuery, entitiesQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, entitiesQuery]} />
   }
 
   const { name, properties } = typeQuery.data

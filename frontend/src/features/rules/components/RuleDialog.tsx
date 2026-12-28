@@ -1,15 +1,15 @@
 import type { ReactElement } from 'react'
-import type { components } from '@/shared/api/schema'
 import { FormDialog } from '@/shared/forms/FormDialog'
 import type { Relationship } from '@/shared/model/useRelationships'
 import type { Rule } from '@/shared/model/useRules'
+import type { TypeListItem } from '@/shared/model/useTypes'
 import type { CreateRuleRequest } from '../api/useCreateRule'
 import { emptyRule, toFormValues, toRequest, type RuleFormValues } from '../ruleFormValues'
 import { RuleFields } from './RuleFields'
 
 interface RuleDialogProps {
   workspaceId: string
-  types: components['schemas']['TypeListItem'][]
+  types: TypeListItem[]
   relationships: Relationship[]
   /** The button that opens the dialog. */
   trigger: ReactElement

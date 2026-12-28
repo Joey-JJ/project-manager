@@ -3,6 +3,7 @@ import { api } from '@/shared/api/client'
 import type { components } from '@/shared/api/schema'
 
 type GetTypesResponse = components['schemas']['GetTypesResponse']
+export type TypeListItem = components['schemas']['TypeListItem']
 
 /** All types in the workspace, without their properties. */
 export function useTypes(workspaceId: string) {

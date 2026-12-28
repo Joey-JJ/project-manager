@@ -1,7 +1,5 @@
-import type { components } from '@/shared/api/schema'
 import type { Property } from '@/shared/model/useType'
-
-export type Member = components['schemas']['MemberListItem']
+import type { Member } from '@/shared/workspace/useMembers'
 
 /** A value that someone selects from a list, instead of typing it. */
 export interface SelectableValue {

@@ -1,11 +1,12 @@
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
-import type { components } from '@/shared/api/schema'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
+import type { Member } from '@/shared/workspace/useMembers'
 import { useChangeMemberRole } from '../api/useChangeMemberRole'
 import { RoleSelect } from './RoleSelect'
 
 interface MemberListProps {
   workspaceId: string
-  members: components['schemas']['MemberListItem'][]
+  members: Member[]
 }
 
 export function MemberList({ workspaceId, members }: MemberListProps) {
@@ -31,11 +32,7 @@ export function MemberList({ workspaceId, members }: MemberListProps) {
                 onChange={(role) => mutate({ userId: member.userId, role })}
               />
             </div>
-            {isChanged && error && (
-              <p role="alert" className="text-sm text-destructive">
-                {getErrorMessage(error)}
-              </p>
-            )}
+            {isChanged && error && <ErrorMessage>{getErrorMessage(error)}</ErrorMessage>}
           </li>
         )
       })}

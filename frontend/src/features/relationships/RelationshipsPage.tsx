@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { useRelationships } from '@/shared/model/useRelationships'
 import { useTypes } from '@/shared/model/useTypes'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -54,13 +54,7 @@ export function RelationshipsPage() {
           )}
         </>
       ) : (
-        <LoadStatus
-          failed={types.isError || relationships.isError}
-          onRetry={() => {
-            if (types.isError) void types.refetch()
-            if (relationships.isError) void relationships.refetch()
-          }}
-        />
+        <QueriesStatus queries={[types, relationships]} />
       )}
     </div>
   )

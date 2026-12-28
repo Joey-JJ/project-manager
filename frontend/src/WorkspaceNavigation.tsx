@@ -1,7 +1,7 @@
 import { GapCount } from '@/features/gaps/components/GapCount'
-import { NavigationItem } from '@/shared/components/NavigationItem'
 import { useTypes } from '@/shared/model/useTypes'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
+import { NavigationItem } from './NavigationItem'
 
 /** The entries in the sidebar of a workspace. Every feature with its own screens adds them here. */
 export function WorkspaceNavigation() {

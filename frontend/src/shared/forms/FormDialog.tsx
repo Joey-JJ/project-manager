@@ -5,6 +5,7 @@ import {
   type FieldValues,
   type UseFormReturn,
 } from 'react-hook-form'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from './applyApiError'
 import { Button } from '@/shared/ui/button'
 import {
@@ -77,11 +78,7 @@ function DialogForm<T extends FieldValues>({
       className="flex min-w-0 flex-col gap-4"
       onSubmit={(event) => void submit(event)}
     >
-      {errors.root && (
-        <p role="alert" className="text-sm text-destructive">
-          {errors.root.message}
-        </p>
-      )}
+      <ErrorMessage>{errors.root?.message}</ErrorMessage>
       {children(form)}
       <DialogFooter>
         <DialogClose render={<Button variant="outline" size="lg" />}>Cancel</DialogClose>

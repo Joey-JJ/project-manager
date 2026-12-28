@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { UpLink } from '@/shared/components/UpLink'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
@@ -19,17 +19,11 @@ export function CreateEntityPage() {
   const navigate = useNavigate()
   const listPath = `/workspaces/${workspaceId}/types/${typeId}`
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />
 
   if (!typeQuery.data || !membersQuery.data) {
-    const queries = [typeQuery, membersQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, membersQuery]} />
   }
 
   const type = typeQuery.data

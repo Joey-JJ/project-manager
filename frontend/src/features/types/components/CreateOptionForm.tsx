@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from '@/shared/forms/applyApiError'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
@@ -31,11 +32,7 @@ export function CreateOptionForm({ workspaceId, typeId, propertyId }: CreateOpti
 
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={(event) => void submit(event)}>
-      {errors.root && (
-        <p role="alert" className="text-sm text-destructive">
-          {errors.root.message}
-        </p>
-      )}
+      <ErrorMessage>{errors.root?.message}</ErrorMessage>
       <FormField
         label="New option"
         autoComplete="off"

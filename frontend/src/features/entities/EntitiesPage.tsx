@@ -1,7 +1,7 @@
 import { useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
@@ -24,17 +24,11 @@ export function EntitiesPage() {
   const entitiesQuery = useEntities(workspaceId, typeId)
   const view = useListView(typeQuery.data?.properties)
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />
 
   if (!typeQuery.data || !membersQuery.data || !entitiesQuery.data) {
-    const queries = [typeQuery, membersQuery, entitiesQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, membersQuery, entitiesQuery]} />
   }
 
   const { name, properties } = typeQuery.data

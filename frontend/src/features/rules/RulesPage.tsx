@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { LoadStatus } from '@/shared/components/LoadStatus'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { useRelationships } from '@/shared/model/useRelationships'
 import { useRules } from '@/shared/model/useRules'
 import { useTypes } from '@/shared/model/useTypes'
@@ -15,7 +15,6 @@ export function RulesPage() {
   const relationships = useRelationships(workspaceId)
   const rules = useRules(workspaceId)
   const createRule = useCreateRule(workspaceId)
-  const queries = [types, relationships, rules]
   const hasTypes = types.data && types.data.types.length > 0
 
   return (
@@ -73,12 +72,7 @@ export function RulesPage() {
           )}
         </>
       ) : (
-        <LoadStatus
-          failed={queries.some((query) => query.isError)}
-          onRetry={() => {
-            for (const query of queries) if (query.isError) void query.refetch()
-          }}
-        />
+        <QueriesStatus queries={[types, relationships, rules]} />
       )}
     </div>
   )
