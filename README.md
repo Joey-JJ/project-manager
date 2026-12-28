@@ -29,6 +29,9 @@ npm run dev
 
 Open http://localhost:5173 and create an account. Once you're logged in, the header shows "Connected" when the front end, back end and database can all reach each other.
 
-After pulling a change, run `dotnet ef database update` again if it contains a new migration, and `npm install` if it changes `package-lock.json`.
+After pulling a change, run these again if needed:
+
+- For a new migration, in `backend`: `dotnet ef database update --project ProjectManager.Api`
+- For a changed `package-lock.json`, in `frontend`: `npm install`
 
 The database password in this repository is only for local development.
