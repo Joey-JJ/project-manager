@@ -1,0 +1,28 @@
+import type { Relationship } from '../api/useRelationships'
+import { RelationshipSentence } from './RelationshipSentence'
+import { RenameRelationshipDialog } from './RenameRelationshipDialog'
+
+interface RelationshipListItemProps {
+  workspaceId: string
+  relationship: Relationship
+}
+
+export function RelationshipListItem({ workspaceId, relationship }: RelationshipListItemProps) {
+  return (
+    <li className="flex items-center gap-4 px-4 py-3">
+      <div className="min-w-0 flex-1 wrap-anywhere">
+        <p>
+          <RelationshipSentence relationship={relationship} side="source" />
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {relationship.inverseName ? (
+            <RelationshipSentence relationship={relationship} side="target" />
+          ) : (
+            'No inverse name'
+          )}
+        </p>
+      </div>
+      <RenameRelationshipDialog workspaceId={workspaceId} relationship={relationship} />
+    </li>
+  )
+}

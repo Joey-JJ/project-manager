@@ -7,6 +7,7 @@ using ProjectManager.Api.Features.Accounts;
 using ProjectManager.Api.Features.Entities;
 using ProjectManager.Api.Features.Health;
 using ProjectManager.Api.Features.Members;
+using ProjectManager.Api.Features.Relationships;
 using ProjectManager.Api.Features.Types;
 using ProjectManager.Api.Features.Workspaces;
 
@@ -26,6 +27,7 @@ builder.Services.AddAccountsFeature();
 builder.Services.AddEntitiesFeature();
 builder.Services.AddHealthFeature();
 builder.Services.AddMembersFeature();
+builder.Services.AddRelationshipsFeature();
 builder.Services.AddTypesFeature();
 builder.Services.AddWorkspacesFeature();
 
@@ -52,6 +54,7 @@ app.MapAccountsFeature();
 app.MapEntitiesFeature();
 app.MapHealthFeature();
 app.MapMembersFeature();
+app.MapRelationshipsFeature();
 app.MapTypesFeature();
 app.MapWorkspacesFeature();
 

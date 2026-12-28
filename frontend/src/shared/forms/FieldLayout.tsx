@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { cn } from '@/shared/lib/utils'
 import { Label } from '@/shared/ui/label'
 
 interface FieldLayoutProps {
@@ -29,7 +30,10 @@ export function FieldLayout({ label, hint, error, children }: FieldLayoutProps) 
       {message && (
         <p
           id={`${id}-message`}
-          className={error ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'}
+          className={cn(
+            'text-sm wrap-anywhere',
+            error ? 'text-destructive' : 'text-muted-foreground',
+          )}
         >
           {message}
         </p>

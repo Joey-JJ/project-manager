@@ -13,6 +13,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUser
     public DbSet<Option> Options => Set<Option>();
     public DbSet<Entity> Entities => Set<Entity>();
     public DbSet<Value> Values => Set<Value>();
+    public DbSet<Relationship> Relationships => Set<Relationship>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
