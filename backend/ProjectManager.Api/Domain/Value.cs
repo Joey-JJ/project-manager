@@ -20,9 +20,10 @@ public class Value
     /// <summary>With the decimals, this stays within what a <see cref="decimal"/> can hold exactly.</summary>
     public const int NumberMaxWholeDigits = 18;
 
+    public const string Yes = "yes";
+    public const string No = "no";
+
     private const string DateFormat = "yyyy-MM-dd";
-    private const string Yes = "yes";
-    private const string No = "no";
 
     // The lowest number with more than NumberMaxWholeDigits digits
     private const decimal NumberLimit = 1_000_000_000_000_000_000m;
