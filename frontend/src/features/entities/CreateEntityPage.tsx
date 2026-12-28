@@ -48,7 +48,7 @@ export function CreateEntityPage() {
         cancelTo={listPath}
         onSubmit={async ({ name = '', values }) => {
           const { id } = await createEntity.mutateAsync({ name, values })
-          // So the back button leads to the list, and not to a form that's done
+          // So the back button leads to the list or the board, and not to a form that's done
           await navigate(`${listPath}/entities/${id}`, { replace: true })
         }}
       />
