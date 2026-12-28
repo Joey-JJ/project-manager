@@ -1,6 +1,6 @@
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
-import { useMembers } from './api/useMembers'
+import { useMembers } from '@/shared/workspace/useMembers'
 import { AddMemberForm } from './components/AddMemberForm'
 import { MemberList } from './components/MemberList'
 

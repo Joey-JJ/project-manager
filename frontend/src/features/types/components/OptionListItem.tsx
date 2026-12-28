@@ -1,7 +1,7 @@
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
+import type { Option } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
 import { useRenameOption } from '../api/useRenameOption'
-import type { Option } from '../api/useType'
 import { NameDialog } from './NameDialog'
 
 interface OptionListItemProps {

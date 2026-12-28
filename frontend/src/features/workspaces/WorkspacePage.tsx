@@ -31,7 +31,9 @@ export function WorkspacePage() {
           <ul className="list-inside list-disc">
             {data.types.map((type) => (
               <li key={type.id} className="wrap-anywhere">
-                {type.name}
+                <Link to={`types/${type.id}`} className="underline underline-offset-4">
+                  {type.name}
+                </Link>
               </li>
             ))}
           </ul>

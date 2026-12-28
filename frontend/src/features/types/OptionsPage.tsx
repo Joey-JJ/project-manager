@@ -1,12 +1,12 @@
 import { useParams } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
 import { LoadStatus } from '@/shared/components/LoadStatus'
+import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { UpLink } from '@/shared/components/UpLink'
+import { useType } from '@/shared/model/useType'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
-import { useType } from './api/useType'
 import { CreateOptionForm } from './components/CreateOptionForm'
-import { NotFoundMessage } from './components/NotFoundMessage'
 import { OptionList } from './components/OptionList'
-import { UpLink } from './components/UpLink'
 
 /** The options of one choice property. */
 export function OptionsPage() {

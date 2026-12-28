@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { cn } from '@/shared/lib/utils'
+import type { Property } from '@/shared/model/useType'
 import { Button, buttonVariants } from '@/shared/ui/button'
 import { useRenameProperty } from '../api/useRenameProperty'
-import type { Property } from '../api/useType'
 import { propertyTypes } from '../propertyTypes'
 import { NameDialog } from './NameDialog'
 
