@@ -33,6 +33,7 @@ else
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseWorkspaceAccess();
 
 app.MapAccountsFeature();
 app.MapHealthFeature();
