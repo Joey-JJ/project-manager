@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from '@/shared/forms/applyApiError'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
@@ -26,11 +27,7 @@ export function AddMemberForm({ workspaceId }: { workspaceId: string }) {
       className="flex max-w-sm flex-col gap-4"
       onSubmit={(event) => void submit(event)}
     >
-      {errors.root && (
-        <p role="alert" className="text-sm text-destructive">
-          {errors.root.message}
-        </p>
-      )}
+      <ErrorMessage>{errors.root?.message}</ErrorMessage>
       <FormField
         label="Email address"
         type="email"

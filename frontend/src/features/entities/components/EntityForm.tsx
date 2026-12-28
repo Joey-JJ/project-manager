@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from '@/shared/forms/applyApiError'
 import { FormField } from '@/shared/forms/FormField'
 import { cn } from '@/shared/lib/utils'
@@ -56,11 +57,7 @@ export function EntityForm({
       className="flex max-w-xl flex-col gap-4"
       onSubmit={(event) => void submit(event)}
     >
-      {errors.root && (
-        <p role="alert" className="text-sm text-destructive">
-          {errors.root.message}
-        </p>
-      )}
+      <ErrorMessage>{errors.root?.message}</ErrorMessage>
       <FormField
         label="Name"
         autoComplete="off"

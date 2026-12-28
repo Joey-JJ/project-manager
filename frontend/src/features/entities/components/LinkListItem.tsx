@@ -1,6 +1,7 @@
 import { XIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { Button } from '@/shared/ui/button'
 import { useDeleteLink } from '../api/useDeleteLink'
 import type { LinkDetails } from '../api/useLinks'
@@ -37,11 +38,7 @@ export function LinkListItem({ workspaceId, linkId, typeId, linkedEntity }: Link
           <XIcon />
         </Button>
       </div>
-      {deleteLink.error && (
-        <p role="alert" className="text-sm text-destructive">
-          {getErrorMessage(deleteLink.error)}
-        </p>
-      )}
+      {deleteLink.error && <ErrorMessage>{getErrorMessage(deleteLink.error)}</ErrorMessage>}
     </li>
   )
 }

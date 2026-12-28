@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { Link, useLocation } from 'react-router'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from '@/shared/forms/applyApiError'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
@@ -29,11 +30,7 @@ export function LogInPage() {
       }
     >
       <form noValidate className="flex flex-col gap-4" onSubmit={(event) => void submit(event)}>
-        {errors.root && (
-          <p role="alert" className="text-sm text-destructive">
-            {errors.root.message}
-          </p>
-        )}
+        <ErrorMessage>{errors.root?.message}</ErrorMessage>
         <FormField
           label="Username or email address"
           autoComplete="username"

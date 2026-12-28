@@ -1,4 +1,5 @@
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
+import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import type { Property } from '@/shared/model/useType'
 import { useReorderOptions } from '../api/useReorderOptions'
 import { OptionListItem } from './OptionListItem'
@@ -24,11 +25,7 @@ export function OptionList({ workspaceId, typeId, typeName, property }: OptionLi
 
   return (
     <div className="flex flex-col gap-2">
-      {error && (
-        <p role="alert" className="text-sm text-destructive">
-          {getErrorMessage(error)}
-        </p>
-      )}
+      {error && <ErrorMessage>{getErrorMessage(error)}</ErrorMessage>}
       <ol className="divide-y rounded-lg border">
         {options.map((option, index) => (
           <OptionListItem

@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/shared/ui/alert-dialog'
+import { ErrorMessage } from './ErrorMessage'
 
 interface ConfirmDialogProps {
   /** The button that opens the dialog. */
@@ -75,11 +76,7 @@ export function ConfirmDialog({
             {children}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        {error && (
-          <p role="alert" className="text-sm text-destructive">
-            {getErrorMessage(error)}
-          </p>
-        )}
+        {error && <ErrorMessage>{getErrorMessage(error)}</ErrorMessage>}
         <AlertDialogFooter>
           <AlertDialogCancel size="lg">Cancel</AlertDialogCancel>
           <AlertDialogAction
