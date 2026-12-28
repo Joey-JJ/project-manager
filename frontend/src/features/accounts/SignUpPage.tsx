@@ -1,10 +1,10 @@
 import { useForm } from 'react-hook-form'
 import { Link, useLocation } from 'react-router'
+import { applyApiError } from '@/shared/forms/applyApiError'
+import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
 import { useSignUp, type SignUpRequest } from './api/useSignUp'
-import { applyApiError } from './applyApiError'
 import { AccountFormLayout } from './components/AccountFormLayout'
-import { FormField } from './components/FormField'
 
 export function SignUpPage() {
   const { search } = useLocation()
