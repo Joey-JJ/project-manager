@@ -18,8 +18,12 @@ src/
   shared/
     api/             API client and generated types
     ui/              base components (shadcn/ui)
+    components/      other components that several features use
+    forms/           form fields and their errors
+    workspace/       the current workspace
     lib/             small helpers
   App.tsx            providers and routes
+  WorkspaceNavigation.tsx   entries in the sidebar of a workspace
 ```
 
 - Use the terms from [the glossary](../docs/glossary.md).
@@ -95,6 +99,8 @@ npm run generate-api
 ## Routing and forms
 
 - Routes use React Router and are defined in one place.
+- Everything in a workspace lives under `/workspaces/:workspaceId`. Add those routes as children of `WorkspaceLayout` in `App.tsx`, and their sidebar entries to `WorkspaceNavigation.tsx`.
+- Pages inside a workspace get its ID, name and the current user's role from `useCurrentWorkspace()`. Hide what a contributor can't do with `role === 'modeller'`; the back end does the real check.
 - Forms use React Hook Form. The API's field errors appear next to the fields they belong to.
 - The back end always has the final say on validation. Front-end checks only give faster feedback.
 

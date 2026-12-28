@@ -16,7 +16,7 @@ export function LoadStatus({ failed, onRetry }: LoadStatusProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col items-start gap-4">
       <p role="alert">Can't reach the server.</p>
       <Button onClick={onRetry}>Try again</Button>
     </div>

@@ -1,14 +1,19 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Outlet } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { RequireLogin } from '@/features/accounts/components/RequireLogin'
 import { VisitorOnly } from '@/features/accounts/components/VisitorOnly'
 import { LogInPage } from '@/features/accounts/LogInPage'
 import { SignUpPage } from '@/features/accounts/SignUpPage'
-import { HomePage } from '@/features/home/HomePage'
+import { RequireMember } from '@/features/workspaces/components/RequireMember'
+import { CreateWorkspacePage } from '@/features/workspaces/CreateWorkspacePage'
+import { WorkspacePage } from '@/features/workspaces/WorkspacePage'
+import { WorkspacesPage } from '@/features/workspaces/WorkspacesPage'
+import { PageLayout } from '@/shared/components/PageLayout'
 import { AppLayout } from './AppLayout'
 import { NotFoundPage } from './NotFoundPage'
 import { queryClient } from './queryClient'
+import { WorkspaceLayout } from './WorkspaceLayout'
 
 const router = createBrowserRouter([
   {
@@ -24,8 +29,31 @@ const router = createBrowserRouter([
       {
         element: <AppLayout />,
         children: [
-          { path: '/', element: <HomePage /> },
-          { path: '*', element: <NotFoundPage /> },
+          {
+            element: (
+              <PageLayout>
+                <Outlet />
+              </PageLayout>
+            ),
+            children: [
+              { path: '/', element: <WorkspacesPage /> },
+              { path: '/workspaces/new', element: <CreateWorkspacePage /> },
+              { path: '*', element: <NotFoundPage /> },
+            ],
+          },
+          {
+            path: '/workspaces/:workspaceId',
+            element: <RequireMember />,
+            children: [
+              {
+                element: <WorkspaceLayout />,
+                children: [
+                  { index: true, element: <WorkspacePage /> },
+                  { path: '*', element: <NotFoundPage /> },
+                ],
+              },
+            ],
+          },
         ],
       },
     ],
