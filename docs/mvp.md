@@ -36,6 +36,8 @@ Rules read like sentences and come in three kinds:
 2. **Required relationship:** every _Phase_ must have at least one _Subcontractor_
 3. **Required relationship with a condition:** every _Phase_ must have at least one _Permit_ where _Status_ is _Approved_
 
+A condition says which one value a choice or yes/no property of the linked entity must have. Other property types and other comparisons aren't in V1.
+
 Rules report gaps and never block saving. Values must still fit their property type, so a date property only accepts dates.
 
 ### Working with data
