@@ -13,4 +13,6 @@ public class Member
     public Guid WorkspaceId { get; private set; }
     public Guid UserId { get; private set; }
     public MemberRole Role { get; private set; }
+
+    public void ChangeRole(MemberRole role) => Role = role;
 }
