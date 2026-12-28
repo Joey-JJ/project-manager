@@ -1,4 +1,4 @@
-import { useMutation, useMutationState, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/shared/api/client'
 import type { components } from '@/shared/api/schema'
 
@@ -11,7 +11,8 @@ export interface ValueUpdate {
   value: string
 }
 
-function getMutationKey(workspaceId: string, typeId: string) {
+/** Finds the changes of `useUpdateValue` that are still being saved. */
+export function getUpdateValueKey(workspaceId: string, typeId: string) {
   return ['workspaces', workspaceId, 'types', typeId, 'entities', 'updateValue']
 }
 
@@ -20,7 +21,7 @@ export function useUpdateValue(workspaceId: string, typeId: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationKey: getMutationKey(workspaceId, typeId),
+    mutationKey: getUpdateValueKey(workspaceId, typeId),
     // One at a time, so the last change to an entity is also the last one to be saved
     scope: { id: `updateValue-${typeId}` },
     // Offline, saving fails right away. Otherwise it waits and looks as if it worked.
@@ -42,13 +43,5 @@ export function useUpdateValue(workspaceId: string, typeId: string) {
       // for that, because the change has to be undone right away.
       void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types', typeId] })
     },
-  })
-}
-
-/** The changes of `useUpdateValue` that aren't saved yet, from old to new. */
-export function usePendingValueUpdates(workspaceId: string, typeId: string) {
-  return useMutationState({
-    filters: { mutationKey: getMutationKey(workspaceId, typeId), status: 'pending' },
-    select: (mutation) => mutation.state.variables as ValueUpdate,
   })
 }
