@@ -16,7 +16,7 @@ public class GetEntityHandler(AppDbContext db)
             .SingleOrDefaultAsync(e => e.Id == query.EntityId, ct);
 
         if (entity is null)
-            return Error.NotFound("This entity doesn't exist.");
+            return Error.NotFound("This doesn't exist anymore.");
 
         // Not part of the query, because the database can't write a value as text
         return new GetEntityResponse(

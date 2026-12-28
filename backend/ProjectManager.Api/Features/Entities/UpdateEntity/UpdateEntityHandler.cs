@@ -26,7 +26,7 @@ public class UpdateEntityHandler(AppDbContext db)
             .SingleOrDefaultAsync(e => e.Id == command.EntityId && e.EntityTypeId == type.Id, ct);
 
         if (entity is null)
-            return Error.NotFound("This entity doesn't exist.");
+            return Error.NotFound("This doesn't exist anymore.");
 
         if (command.Name is not null)
             entity.Rename(command.Name);
