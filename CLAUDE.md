@@ -51,11 +51,11 @@ Commits are small, with one logical change each and a short message in the imper
 
 ## Pull requests
 
-`main` is protected: every change goes through a pull request, and the `backend` and `frontend` checks must pass before it can be merged.
+`main` is protected: every change goes through a pull request, and its checks must pass before it can be merged.
 
 - Start a branch from an up-to-date `main`, named after the change, such as `feature/create-type` or `fix/login-error`.
 - Keep a pull request to one issue or one logical change, and link the issue it belongs to.
-- If a change is visible on screen, show it in the description with screenshots, or a recording if it's about movement. Take the "before" ones when you start, and use previews for new screens. The [before-and-after](https://github.com/vercel-labs/before-and-after) skill adds them. Only show made-up data.
-- Before creating a pull request, always have a fresh subagent review the change. Tell it the goal and which standards apply, but not your own verdict. Fix the problems it finds, and tell the user about any you leave as they are.
+- Commit, then have a new `pr-reviewer` subagent review the change before creating the pull request. Give it the goal and any deliberate choices, but not your own verdict. Fix what it finds, and tell the user about anything you leave as it is. A hook blocks `gh pr create` for code that hasn't been reviewed.
+- Show changes that are visible on screen in the description, using the [before-and-after](https://github.com/vercel-labs/before-and-after) skill and made-up data. Take the "before" screenshots when you start. The `screenshots` check fails without them, unless the description has a line "No visible change: <reason>".
 - If a check fails, fix the cause. Don't weaken or skip the check.
 - If `main` has moved on, update the branch before merging.
