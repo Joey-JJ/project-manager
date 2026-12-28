@@ -9,13 +9,15 @@ namespace ProjectManager.Api.Common.Database;
 /// Answers when the database refuses something that no handler can check for in advance. Any other exception is a bug
 /// or an outage, and stays a 500.
 /// </summary>
-public class RefusedByDatabaseHandler : IExceptionHandler
+public class RefusedByDatabaseHandler(ILogger<RefusedByDatabaseHandler> logger) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
         if (ToError(exception) is not { } error)
             return false;
 
+        // A mistake in our own code can look the same, and would otherwise go unnoticed
+        logger.LogWarning(exception, "The database refused a change or a query");
         await error.ToProblem().ExecuteAsync(context);
         return true;
     }
