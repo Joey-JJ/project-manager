@@ -1,15 +1,13 @@
-import { useId } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { ErrorMessage } from '@/shared/components/ErrorMessage'
 import { applyApiError } from '@/shared/forms/applyApiError'
+import { FieldLayout } from '@/shared/forms/FieldLayout'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
-import { Label } from '@/shared/ui/label'
 import { useAddMember, type AddMemberRequest } from '../api/useAddMember'
 import { RoleSelect } from './RoleSelect'
 
 export function AddMemberForm({ workspaceId }: { workspaceId: string }) {
-  const roleId = useId()
   const addMember = useAddMember(workspaceId)
   const form = useForm<AddMemberRequest>({ defaultValues: { email: '', role: 'contributor' } })
   const { errors } = form.formState
@@ -36,16 +34,17 @@ export function AddMemberForm({ workspaceId }: { workspaceId: string }) {
         error={errors.email?.message}
         {...form.register('email', { required: 'Enter an email address.' })}
       />
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={roleId}>Role</Label>
-        <Controller
-          control={form.control}
-          name="role"
-          render={({ field }) => (
-            <RoleSelect id={roleId} value={field.value} onChange={field.onChange} />
-          )}
-        />
-      </div>
+      <Controller
+        control={form.control}
+        name="role"
+        render={({ field, fieldState }) => (
+          <FieldLayout label="Role" error={fieldState.error?.message}>
+            {(layoutProps) => (
+              <RoleSelect {...layoutProps} value={field.value} onChange={field.onChange} />
+            )}
+          </FieldLayout>
+        )}
+      />
       <Button type="submit" size="lg" className="self-start" disabled={addMember.isPending}>
         Add member
       </Button>

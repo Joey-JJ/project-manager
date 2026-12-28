@@ -17,6 +17,8 @@ const roles: { value: MemberRole; label: string }[] = [
 interface RoleSelectProps {
   id?: string
   'aria-label'?: string
+  'aria-invalid'?: boolean
+  'aria-describedby'?: string
   value: MemberRole
   onChange: (role: MemberRole) => void
 }
