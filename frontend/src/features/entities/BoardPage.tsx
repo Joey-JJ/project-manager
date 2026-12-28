@@ -1,5 +1,5 @@
 import { useParams, useSearchParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { ModelHint } from '@/shared/components/ModelHint'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
@@ -22,7 +22,7 @@ export function BoardPage() {
   const typeQuery = useType(workspaceId, typeId)
   const entitiesQuery = useEntities(workspaceId, typeId)
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />
 
   if (!typeQuery.data || !entitiesQuery.data) {

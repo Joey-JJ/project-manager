@@ -1,5 +1,5 @@
 import { useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'
@@ -19,7 +19,7 @@ export function TypePage() {
   const renameType = useRenameType(workspaceId, typeId)
   const typesPath = `/workspaces/${workspaceId}/settings/types`
 
-  if (error instanceof ApiError && error.status === 404)
+  if (isNotFound(error))
     return <NotFoundMessage what="type" typesPath={typesPath} />
 
   if (!type) return <LoadStatus failed={error !== null} onRetry={() => void refetch()} />

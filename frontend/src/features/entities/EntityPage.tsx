@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { ApiError } from '@/shared/api/ApiError'
+import { isNotFound } from '@/shared/api/isNotFound'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'
@@ -33,12 +33,12 @@ export function EntityPage() {
   const gapsQuery = useEntityGaps(workspaceId, entityId)
   const homePath = `/workspaces/${workspaceId}`
 
-  if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
+  if (isNotFound(typeQuery.error))
     return <NotFoundMessage what="type" typesPath={homePath} />
 
   const typeName = typeQuery.data && typeNameInSentence(typeQuery.data.name)
 
-  if (typeName && entityQuery.error instanceof ApiError && entityQuery.error.status === 404)
+  if (typeName && isNotFound(entityQuery.error))
     return <NotFoundMessage what={typeName} typesPath={homePath} />
 
   if (
