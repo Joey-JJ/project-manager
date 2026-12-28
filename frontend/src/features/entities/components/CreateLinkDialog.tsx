@@ -4,11 +4,11 @@ import { RelationshipSentence } from '@/shared/components/RelationshipSentence'
 import { FieldLayout } from '@/shared/forms/FieldLayout'
 import { FormDialog } from '@/shared/forms/FormDialog'
 import { toRelationshipText } from '@/shared/model/readRelationship'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { Button } from '@/shared/ui/button'
 import { useCreateLink } from '../api/useCreateLink'
 import { useEntities } from '../api/useEntities'
 import { getOtherSide, toSentenceAboutEntity, type RelationshipSide } from '../relationshipSides'
-import { typeNameInSentence } from '../typeNameInSentence'
 import { EntityCombobox } from './EntityCombobox'
 
 interface LinkFormValues {

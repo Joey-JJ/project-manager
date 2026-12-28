@@ -1,5 +1,5 @@
+import { readRule, type ReadableRule } from '@/shared/model/readRule'
 import type { Relationship } from '@/shared/model/useRelationships'
-import { readRule, type ReadableRule } from '../readRule'
 
 interface RuleSentenceProps {
   rule: ReadableRule

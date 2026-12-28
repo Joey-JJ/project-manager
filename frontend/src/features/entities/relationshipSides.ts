@@ -1,7 +1,7 @@
 import type { ReadableRelationship, Side } from '@/shared/model/readRelationship'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import type { Relationship } from '@/shared/model/useRelationships'
 import type { LinkDetails } from './api/useLinks'
-import { typeNameInSentence } from './typeNameInSentence'
 
 /** A relationship, with the side on which an entity of a certain type can be linked. */
 export interface RelationshipSide {

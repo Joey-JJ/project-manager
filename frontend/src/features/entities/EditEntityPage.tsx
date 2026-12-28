@@ -3,13 +3,13 @@ import { ApiError } from '@/shared/api/ApiError'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useMembers } from '@/shared/workspace/useMembers'
 import { useEntity } from './api/useEntity'
 import { useUpdateEntity } from './api/useUpdateEntity'
 import { EntityForm } from './components/EntityForm'
-import { typeNameInSentence } from './typeNameInSentence'
 
 export function EditEntityPage() {
   const { id: workspaceId } = useCurrentWorkspace()
