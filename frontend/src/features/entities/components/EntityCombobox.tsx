@@ -1,4 +1,4 @@
-import type { Ref } from 'react'
+import { useState, type Ref } from 'react'
 import {
   Combobox,
   ComboboxContent,
@@ -28,6 +28,8 @@ interface EntityComboboxProps {
 
 /** Finds an entity by its name. */
 export function EntityCombobox({ entities, value, onChange, ...inputProps }: EntityComboboxProps) {
+  // Kept here, because the combobox itself would empty the input together with the choice
+  const [text, setText] = useState('')
   const items = entities
     .map(({ id, name }) => ({ value: id, label: name }))
     .toSorted((a, b) => compareText(a.label, b.label))
@@ -40,6 +42,12 @@ export function EntityCombobox({ entities, value, onChange, ...inputProps }: Ent
       value={items.find((item) => item.value === value) ?? null}
       isItemEqualToValue={(a, b) => a.value === b.value}
       onValueChange={(item) => onChange(item?.value ?? '')}
+      inputValue={text}
+      onInputValueChange={(newText, { reason }) => {
+        setText(newText)
+        // Otherwise the earlier choice stays, while the input shows something else
+        if (reason === 'input-change') onChange('')
+      }}
     >
       <ComboboxInput placeholder="Search by name" {...inputProps} />
       <ComboboxContent>

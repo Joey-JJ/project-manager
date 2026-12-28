@@ -6,7 +6,8 @@ export function useDeleteLink(workspaceId: string, linkId: string) {
 
   return useMutation({
     mutationFn: () => api.delete(`/workspaces/${workspaceId}/links/${linkId}`),
-    onSuccess: () =>
+    // Also after an error, because another member can have removed it already
+    onSettled: () =>
       queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
   })
 }
