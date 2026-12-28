@@ -16,15 +16,18 @@ export function CreateOptionForm({ workspaceId, typeId, propertyId }: CreateOpti
   const form = useForm({ defaultValues: { name: '' } })
   const { errors } = form.formState
 
-  const submit = form.handleSubmit((request) =>
+  const submit = form.handleSubmit((request) => {
+    // Right away, so the next option can be typed while this one is being added
+    form.reset()
+    form.setFocus('name')
+
     createOption.mutate(request, {
-      onSuccess: () => {
-        form.reset()
-        form.setFocus('name')
+      onError: (error) => {
+        form.setValue('name', request.name)
+        applyApiError(form, error)
       },
-      onError: (error) => applyApiError(form, error),
-    }),
-  )
+    })
+  })
 
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={(event) => void submit(event)}>
