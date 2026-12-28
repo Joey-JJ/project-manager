@@ -10,7 +10,11 @@ export function useRenameRelationship(workspaceId: string, relationshipId: strin
   return useMutation({
     mutationFn: (request: RenameRelationshipRequest) =>
       api.put(`/workspaces/${workspaceId}/relationships/${relationshipId}`, request),
+    // The name is also in the rules
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'relationships'] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'relationships'] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      ]),
   })
 }

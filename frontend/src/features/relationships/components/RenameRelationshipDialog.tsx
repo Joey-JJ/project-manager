@@ -1,7 +1,7 @@
 import { FormDialog } from '@/shared/forms/FormDialog'
+import type { Relationship } from '@/shared/model/useRelationships'
 import { Button } from '@/shared/ui/button'
 import type { CreateRelationshipRequest } from '../api/useCreateRelationship'
-import type { Relationship } from '../api/useRelationships'
 import { useRenameRelationship } from '../api/useRenameRelationship'
 import { toRelationshipText } from '../readRelationship'
 import { RelationshipNameFields } from './RelationshipNameFields'

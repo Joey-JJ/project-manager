@@ -10,7 +10,11 @@ export function useRenameProperty(workspaceId: string, typeId: string, propertyI
   return useMutation({
     mutationFn: (request: RenamePropertyRequest) =>
       api.put(`/workspaces/${workspaceId}/types/${typeId}/properties/${propertyId}`, request),
+    // The name is also in the rules
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types', typeId] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types', typeId] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      ]),
   })
 }

@@ -1,6 +1,6 @@
 import type { Property } from '@/shared/model/useType'
+import { formatValue, getSelectableValues, type Member } from '@/shared/model/values'
 import type { Entity } from './api/useEntities'
-import { formatValue, getSelectableValues, type Member } from './values'
 
 type Compare<T> = (a: T, b: T) => number
 

@@ -33,6 +33,7 @@ export function WorkspaceNavigation() {
           <NavigationItem to={`/workspaces/${id}/settings/relationships`}>
             Relationships
           </NavigationItem>
+          <NavigationItem to={`/workspaces/${id}/settings/rules`}>Rules</NavigationItem>
           <NavigationItem to={`/workspaces/${id}/settings/members`}>Members</NavigationItem>
         </div>
       )}

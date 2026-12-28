@@ -10,11 +10,12 @@ export function useRenameType(workspaceId: string, typeId: string) {
   return useMutation({
     mutationFn: (request: RenameTypeRequest) =>
       api.put(`/workspaces/${workspaceId}/types/${typeId}`, request),
-    // The name is also in the list of types and in the relationships
+    // The name is also in the list of types, the relationships and the rules
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types'] }),
         queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'relationships'] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
       ]),
   })
 }

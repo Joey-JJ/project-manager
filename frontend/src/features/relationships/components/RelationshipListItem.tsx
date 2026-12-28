@@ -1,4 +1,4 @@
-import type { Relationship } from '../api/useRelationships'
+import type { Relationship } from '@/shared/model/useRelationships'
 import { RelationshipSentence } from './RelationshipSentence'
 import { RenameRelationshipDialog } from './RenameRelationshipDialog'
 

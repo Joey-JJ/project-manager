@@ -1,5 +1,5 @@
 import type { Property } from '@/shared/model/useType'
-import { formatValue, type Member } from './values'
+import { formatValue, type Member } from '@/shared/model/values'
 
 /** A filter on entities that have no value for a property. */
 export const noValueFilter = 'none'

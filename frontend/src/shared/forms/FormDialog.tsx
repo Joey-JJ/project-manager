@@ -72,7 +72,11 @@ function DialogForm<T extends FieldValues>({
   })
 
   return (
-    <form noValidate className="flex flex-col gap-4" onSubmit={(event) => void submit(event)}>
+    <form
+      noValidate
+      className="flex min-w-0 flex-col gap-4"
+      onSubmit={(event) => void submit(event)}
+    >
       {errors.root && (
         <p role="alert" className="text-sm text-destructive">
           {errors.root.message}

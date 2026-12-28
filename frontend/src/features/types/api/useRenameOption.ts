@@ -18,7 +18,11 @@ export function useRenameOption(
         `/workspaces/${workspaceId}/types/${typeId}/properties/${propertyId}/options/${optionId}`,
         request,
       ),
+    // The name is also in the rules
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types', typeId] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'types', typeId] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      ]),
   })
 }

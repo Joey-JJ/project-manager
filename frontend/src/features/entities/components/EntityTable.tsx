@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 import type { Property } from '@/shared/model/useType'
+import { formatValue, type Member } from '@/shared/model/values'
 import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/shared/ui/table'
 import type { Entity } from '../api/useEntities'
 import { nameColumn, type ListView } from '../useListView'
-import { formatValue, type Member } from '../values'
 import { SortableColumnHead } from './SortableColumnHead'
 
 interface EntityTableProps {
