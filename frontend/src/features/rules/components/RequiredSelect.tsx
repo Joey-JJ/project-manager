@@ -1,6 +1,7 @@
 import type { Ref } from 'react'
-import type { Property } from '@/shared/model/useType'
+import { readRequiredLink, toText } from '@/shared/model/readRule'
 import type { Relationship } from '@/shared/model/useRelationships'
+import type { Property } from '@/shared/model/useType'
 import {
   Select,
   SelectContent,
@@ -10,7 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shared/ui/select'
-import { readRequiredLink, toText } from '../readRule'
 import type { RuleFormValues } from '../ruleFormValues'
 
 /** What a rule can require: a property, or a link on one side of a relationship. */

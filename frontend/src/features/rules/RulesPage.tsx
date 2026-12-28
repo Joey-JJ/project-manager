@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { useRelationships } from '@/shared/model/useRelationships'
+import { useRules } from '@/shared/model/useRules'
 import { useTypes } from '@/shared/model/useTypes'
 import { Button } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useCreateRule } from './api/useCreateRule'
-import { useRules } from './api/useRules'
 import { RuleDialog } from './components/RuleDialog'
 import { RuleListItem } from './components/RuleListItem'
 
