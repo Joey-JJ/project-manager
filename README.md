@@ -17,6 +17,7 @@ docker compose up -d --wait
 # Back end, on http://localhost:5205
 cd backend
 dotnet tool restore
+dotnet restore
 dotnet ef database update --project ProjectManager.Api
 dotnet run --project ProjectManager.Api --launch-profile http
 
