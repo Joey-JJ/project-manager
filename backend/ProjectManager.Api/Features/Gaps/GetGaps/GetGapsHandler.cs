@@ -25,8 +25,8 @@ public class GetGapsHandler(AppDbContext db)
                 from gap in Gap.Find(rules, entities, db.Values, db.Links)
                 join entity in db.Entities on gap.EntityId equals entity.Id
                 join type in db.EntityTypes on entity.EntityTypeId equals type.Id
-                // Names of entities don't have to be unique, so the ID keeps the gaps of one entity together
-                orderby type.Name, entity.Name, entity.Id, gap.RuleId
+                // New IDs are always higher than earlier ones, so entities and rules are in the order they were added
+                orderby type.Name, entity.Id, gap.RuleId
                 select new GapDetails(gap.RuleId, entity.Id, entity.Name))
             .AsNoTracking()
             .ToListAsync(ct);

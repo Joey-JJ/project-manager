@@ -4,7 +4,7 @@ namespace ProjectManager.Api.Features.Gaps.GetGaps;
 /// <param name="EntityId">Only the gaps of this entity, or null for all gaps in the workspace.</param>
 public record GetGapsQuery(Guid WorkspaceId, Guid? EntityId);
 
-/// <param name="Gaps">In order of type, then the name of the entity, then the rule.</param>
+/// <param name="Gaps">In order of type, then the entity, then the rule. The front end sorts the entities by name.</param>
 public record GetGapsResponse(IReadOnlyList<GapDetails> Gaps);
 
 /// <summary>One place where an entity doesn't meet a rule.</summary>
