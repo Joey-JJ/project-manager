@@ -6,16 +6,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shared/ui/select'
-import type { Choice } from '../values'
+import type { SelectableValue } from '../values'
 
-interface ChoiceSelectProps {
+interface ValueSelectProps {
   id?: string
   ref?: Ref<HTMLButtonElement>
   'aria-label'?: string
   'aria-invalid'?: boolean
   'aria-describedby'?: string
-  choices: Choice[]
-  /** What it says when nothing is chosen. Choosing this undoes an earlier choice. */
+  values: SelectableValue[]
+  /** What it says when nothing is chosen. Choosing it goes back to nothing. */
   emptyLabel: string
   /** Empty when nothing is chosen. */
   value: string
@@ -23,14 +23,14 @@ interface ChoiceSelectProps {
   onBlur?: () => void
 }
 
-export function ChoiceSelect({
-  choices,
+export function ValueSelect({
+  values,
   emptyLabel,
   value,
   onChange,
   ...triggerProps
-}: ChoiceSelectProps) {
-  const items = [{ value: null, label: emptyLabel }, ...choices]
+}: ValueSelectProps) {
+  const items = [{ value: null, label: emptyLabel }, ...values]
 
   return (
     <Select

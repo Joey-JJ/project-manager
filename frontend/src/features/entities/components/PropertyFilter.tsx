@@ -4,8 +4,8 @@ import type { Property } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { noValueFilter } from '../filters'
-import { getChoices, type Member } from '../values'
-import { ChoiceSelect } from './ChoiceSelect'
+import { getSelectableValues, type Member } from '../values'
+import { ValueSelect } from './ValueSelect'
 import { RangeFilter } from './RangeFilter'
 
 interface PropertyFilterProps {
@@ -42,13 +42,13 @@ export function PropertyFilter(props: PropertyFilterProps) {
 }
 
 function FilterInput({ property, members, filter, onChange }: PropertyFilterProps) {
-  const choices = getChoices(property, members)
-  if (choices) {
+  const selectableValues = getSelectableValues(property, members)
+  if (selectableValues) {
     return (
       <div className="w-48">
-        <ChoiceSelect
+        <ValueSelect
           aria-label={property.name}
-          choices={[...choices, { value: noValueFilter, label: 'No value' }]}
+          values={[...selectableValues, { value: noValueFilter, label: 'No value' }]}
           emptyLabel="Any"
           value={filter}
           onChange={onChange}

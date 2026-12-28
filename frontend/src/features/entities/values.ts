@@ -3,8 +3,8 @@ import type { Property } from '@/shared/model/useType'
 
 export type Member = components['schemas']['MemberListItem']
 
-/** One of the values someone can choose from, instead of typing it. */
-export interface Choice {
+/** A value that someone selects from a list, instead of typing it. */
+export interface SelectableValue {
   value: string
   label: string
 }
@@ -19,7 +19,10 @@ const numberFormat = new Intl.NumberFormat(undefined, {
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' })
 
 /** The values a property can have, in order, if its property type has a limited number of them. */
-export function getChoices(property: Property, members: Member[]): Choice[] | undefined {
+export function getSelectableValues(
+  property: Property,
+  members: Member[],
+): SelectableValue[] | undefined {
   switch (property.propertyType) {
     case 'yesNo':
       return [
@@ -47,7 +50,10 @@ export function formatValue(property: Property, value: string, members: Member[]
     case 'choice':
     case 'person':
       // An option or member can be newer than the model on this screen, until that's loaded again
-      return getChoices(property, members)?.find((choice) => choice.value === value)?.label ?? ''
+      return (
+        getSelectableValues(property, members)?.find((selectable) => selectable.value === value)
+          ?.label ?? ''
+      )
     default:
       return value
   }

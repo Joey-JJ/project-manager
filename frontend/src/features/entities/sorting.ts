@@ -1,6 +1,6 @@
 import type { Property } from '@/shared/model/useType'
 import type { Entity } from './api/useEntities'
-import { formatValue, getChoices, type Member } from './values'
+import { formatValue, getSelectableValues, type Member } from './values'
 
 type Compare<T> = (a: T, b: T) => number
 
@@ -18,7 +18,7 @@ function getValueComparer(property: Property, members: Member[]): Compare<string
     case 'yesNo':
     case 'choice': {
       // In the modeller's order, which usually means something
-      const order = getChoices(property, members)?.map((choice) => choice.value) ?? []
+      const order = getSelectableValues(property, members)?.map(({ value }) => value) ?? []
       return (a, b) => order.indexOf(a) - order.indexOf(b)
     }
     default:

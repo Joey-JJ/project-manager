@@ -2,8 +2,8 @@ import type { Ref } from 'react'
 import type { Property } from '@/shared/model/useType'
 import { Input } from '@/shared/ui/input'
 import { Textarea } from '@/shared/ui/textarea'
-import { getChoices, type Member } from '../values'
-import { ChoiceSelect } from './ChoiceSelect'
+import { getSelectableValues, type Member } from '../values'
+import { ValueSelect } from './ValueSelect'
 
 interface ValueInputProps {
   id?: string
@@ -20,10 +20,15 @@ interface ValueInputProps {
 
 /** The input that fits the property type. */
 export function ValueInput({ property, members, onChange, ...inputProps }: ValueInputProps) {
-  const choices = getChoices(property, members)
-  if (choices) {
+  const selectableValues = getSelectableValues(property, members)
+  if (selectableValues) {
     return (
-      <ChoiceSelect choices={choices} emptyLabel="No value" onChange={onChange} {...inputProps} />
+      <ValueSelect
+        values={selectableValues}
+        emptyLabel="No value"
+        onChange={onChange}
+        {...inputProps}
+      />
     )
   }
 

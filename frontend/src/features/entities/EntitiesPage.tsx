@@ -47,7 +47,9 @@ export function EntitiesPage() {
       containsText(entity.name, nameFilter) &&
       properties.every((property) => {
         const filter = view.getFilter(property.id)
-        return !filter || matchesFilter(property, entity.values[property.id], filter, members)
+        return (
+          !filter?.trim() || matchesFilter(property, entity.values[property.id], filter, members)
+        )
       }),
   )
   const sorted = sortEntities(
