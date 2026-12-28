@@ -19,6 +19,12 @@ export function useDeleteEntity(workspaceId: string, typeId: string, entityId: s
           queryKey: ['workspaces', workspaceId, 'links'],
           refetchType: 'none',
         }),
+        queryClient.invalidateQueries({
+          queryKey: ['workspaces', workspaceId, 'gaps'],
+          refetchType: 'none',
+        }),
+        // Unlike the gaps of the entity, the number in the navigation stays on screen
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps', 'count'] }),
       ]),
   })
 }

@@ -18,6 +18,8 @@ export function useUpdateEntity(workspaceId: string, typeId: string, entityId: s
         }),
         // These show the names of the linked entities
         queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
+        // Also those of other entities, because a condition can be about these values
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
       ]),
   })
 }

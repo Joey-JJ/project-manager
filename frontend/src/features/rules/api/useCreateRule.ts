@@ -12,6 +12,9 @@ export function useCreateRule(workspaceId: string) {
     mutationFn: (request: CreateRuleRequest) =>
       api.post<CreateRuleResponse>(`/workspaces/${workspaceId}/rules`, request),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
+      ]),
   })
 }

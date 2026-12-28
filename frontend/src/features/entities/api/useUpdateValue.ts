@@ -29,11 +29,14 @@ export function useUpdateValue(workspaceId: string, typeId: string) {
       const request: UpdateEntityRequest = { values: { [propertyId]: value } }
       return api.patch(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`, request)
     },
-    // Keeps the change pending until the new value is loaded
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      // Doesn't wait for this, because the next change only starts after this one
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+      // Keeps the change pending until the new value is loaded
+      return queryClient.invalidateQueries({
         queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
-      }),
+      })
+    },
     onError: () => {
       // The entity or the option can be gone, so this also loads the type again. It doesn't wait
       // for that, because the change has to be undone right away.

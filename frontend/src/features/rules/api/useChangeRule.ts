@@ -11,6 +11,9 @@ export function useChangeRule(workspaceId: string, ruleId: string) {
     mutationFn: (request: ChangeRuleRequest) =>
       api.put(`/workspaces/${workspaceId}/rules/${ruleId}`, request),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
+      ]),
   })
 }

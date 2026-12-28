@@ -15,8 +15,11 @@ export function useCreateEntity(workspaceId: string, typeId: string) {
         request,
       ),
     onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
+        }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
+      ]),
   })
 }

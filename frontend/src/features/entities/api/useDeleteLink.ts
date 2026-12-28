@@ -3,15 +3,18 @@ import { api } from '@/shared/api/client'
 
 export function useDeleteLink(workspaceId: string, linkId: string) {
   const queryClient = useQueryClient()
-  const loadLinksAgain = () =>
-    queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] })
+  const loadLinksAndGapsAgain = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
+      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
+    ])
 
   return useMutation({
     mutationFn: () => api.delete(`/workspaces/${workspaceId}/links/${linkId}`),
-    onSuccess: loadLinksAgain,
+    onSuccess: loadLinksAndGapsAgain,
     onError: () => {
       // Another member can have removed it already. This doesn't wait, so the error shows right away.
-      void loadLinksAgain()
+      void loadLinksAndGapsAgain()
     },
   })
 }

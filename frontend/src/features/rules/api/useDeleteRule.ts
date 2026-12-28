@@ -7,6 +7,9 @@ export function useDeleteRule(workspaceId: string, ruleId: string) {
   return useMutation({
     mutationFn: () => api.delete(`/workspaces/${workspaceId}/rules/${ruleId}`),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
+      ]),
   })
 }
