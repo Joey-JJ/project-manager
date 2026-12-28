@@ -1,11 +1,11 @@
 import { XIcon } from 'lucide-react'
 import { useId } from 'react'
+import { ValueSelect } from '@/shared/forms/ValueSelect'
 import type { Property } from '@/shared/model/useType'
+import { getSelectableValues, type Member } from '@/shared/model/values'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { noValueFilter } from '../filters'
-import { getSelectableValues, type Member } from '../values'
-import { ValueSelect } from './ValueSelect'
 import { RangeFilter } from './RangeFilter'
 
 interface PropertyFilterProps {
