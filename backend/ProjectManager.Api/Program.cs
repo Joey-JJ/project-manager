@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using ProjectManager.Api.Common.Auth;
 using ProjectManager.Api.Common.Database;
 using ProjectManager.Api.Features.Accounts;
+using ProjectManager.Api.Features.Entities;
 using ProjectManager.Api.Features.Health;
 using ProjectManager.Api.Features.Members;
 using ProjectManager.Api.Features.Types;
@@ -22,6 +23,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddAuth(builder.Environment);
 
 builder.Services.AddAccountsFeature();
+builder.Services.AddEntitiesFeature();
 builder.Services.AddHealthFeature();
 builder.Services.AddMembersFeature();
 builder.Services.AddTypesFeature();
@@ -47,6 +49,7 @@ app.UseAuthorization();
 app.UseWorkspaceAccess();
 
 app.MapAccountsFeature();
+app.MapEntitiesFeature();
 app.MapHealthFeature();
 app.MapMembersFeature();
 app.MapTypesFeature();
