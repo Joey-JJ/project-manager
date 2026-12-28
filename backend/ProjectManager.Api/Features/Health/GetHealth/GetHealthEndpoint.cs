@@ -11,5 +11,6 @@ public static class GetHealthEndpoint
                 return result.ToHttpResult();
             })
             .WithName("GetHealth")
+            .AllowAnonymous()
             .Produces<GetHealthResponse>();
 }
