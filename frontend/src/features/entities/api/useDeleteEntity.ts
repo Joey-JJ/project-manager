@@ -9,8 +9,8 @@ export function useDeleteEntity(workspaceId: string, typeId: string, entityId: s
       api.delete(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`),
     // The page of the entity is still open and would say that it doesn't exist, so nothing about the entity itself is
     // loaded again here
-    onSuccess: () =>
-      Promise.all([
+    onSuccess: async () => {
+      await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
           exact: true,
@@ -23,8 +23,9 @@ export function useDeleteEntity(workspaceId: string, typeId: string, entityId: s
           queryKey: ['workspaces', workspaceId, 'gaps'],
           refetchType: 'none',
         }),
-        // Unlike the gaps of the entity, the number in the navigation stays on screen
-        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps', 'count'] }),
-      ]),
+      ])
+      // Unlike the gaps of the entity, the number in the navigation stays on screen. Deleting doesn't wait for it.
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps', 'count'] })
+    },
   })
 }

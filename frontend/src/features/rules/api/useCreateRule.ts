@@ -11,10 +11,10 @@ export function useCreateRule(workspaceId: string) {
   return useMutation({
     mutationFn: (request: CreateRuleRequest) =>
       api.post<CreateRuleResponse>(`/workspaces/${workspaceId}/rules`, request),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
-        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
-      ]),
+    onSuccess: () => {
+      // Saving doesn't wait for the gaps
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+      return queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] })
+    },
   })
 }

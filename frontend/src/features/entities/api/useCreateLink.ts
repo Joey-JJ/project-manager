@@ -7,11 +7,11 @@ type CreateLinkResponse = components['schemas']['CreateLinkResponse']
 
 export function useCreateLink(workspaceId: string) {
   const queryClient = useQueryClient()
-  const loadLinksAndGapsAgain = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
-    ])
+  const loadLinksAndGapsAgain = () => {
+    // Saving doesn't wait for the gaps
+    void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+    return queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] })
+  }
 
   return useMutation({
     mutationFn: (request: CreateLinkRequest) =>

@@ -30,7 +30,7 @@ export function useUpdateValue(workspaceId: string, typeId: string) {
       return api.patch(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`, request)
     },
     onSuccess: () => {
-      // Doesn't wait for this, because the next change only starts after this one
+      // Saving doesn't wait for the gaps, because the next change only starts after this one
       void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
       // Keeps the change pending until the new value is loaded
       return queryClient.invalidateQueries({

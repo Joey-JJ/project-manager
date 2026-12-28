@@ -3,11 +3,11 @@ import { api } from '@/shared/api/client'
 
 export function useDeleteLink(workspaceId: string, linkId: string) {
   const queryClient = useQueryClient()
-  const loadLinksAndGapsAgain = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] }),
-    ])
+  const loadLinksAndGapsAgain = () => {
+    // Saving doesn't wait for the gaps
+    void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+    return queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] })
+  }
 
   return useMutation({
     mutationFn: () => api.delete(`/workspaces/${workspaceId}/links/${linkId}`),
