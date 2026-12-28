@@ -18,16 +18,14 @@ interface RoleSelectProps {
   id?: string
   'aria-label'?: string
   value: MemberRole
-  disabled?: boolean
   onChange: (role: MemberRole) => void
 }
 
-export function RoleSelect({ value, disabled, onChange, ...triggerProps }: RoleSelectProps) {
+export function RoleSelect({ value, onChange, ...triggerProps }: RoleSelectProps) {
   return (
     <Select
       items={roles}
       value={value}
-      disabled={disabled}
       onValueChange={(role) => {
         if (role) onChange(role)
       }}

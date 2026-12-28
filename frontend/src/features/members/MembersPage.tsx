@@ -2,7 +2,7 @@ import { LoadStatus } from '@/shared/components/LoadStatus'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useMembers } from './api/useMembers'
 import { AddMemberForm } from './components/AddMemberForm'
-import { MemberRow } from './components/MemberRow'
+import { MemberList } from './components/MemberList'
 
 export function MembersPage() {
   const { id: workspaceId } = useCurrentWorkspace()
@@ -17,11 +17,7 @@ export function MembersPage() {
         </p>
       </div>
       {data ? (
-        <ul aria-label="Members" className="divide-y rounded-lg border">
-          {data.members.map((member) => (
-            <MemberRow key={member.userId} workspaceId={workspaceId} member={member} />
-          ))}
-        </ul>
+        <MemberList workspaceId={workspaceId} members={data.members} />
       ) : (
         <LoadStatus failed={isError} onRetry={() => void refetch()} />
       )}
