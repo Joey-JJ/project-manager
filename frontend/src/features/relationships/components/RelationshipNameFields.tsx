@@ -1,7 +1,7 @@
 import { useWatch, type UseFormReturn } from 'react-hook-form'
 import { FormField } from '@/shared/forms/FormField'
+import { toRelationshipText } from '@/shared/model/readRelationship'
 import type { CreateRelationshipRequest } from '../api/useCreateRelationship'
-import { toRelationshipText } from '../readRelationship'
 
 interface RelationshipNameFieldsProps {
   form: UseFormReturn<CreateRelationshipRequest>

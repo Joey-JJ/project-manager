@@ -1,4 +1,4 @@
-import { readRelationship, type ReadableRelationship, type Side } from '../readRelationship'
+import { readRelationship, type ReadableRelationship, type Side } from '@/shared/model/readRelationship'
 
 interface RelationshipSentenceProps {
   relationship: ReadableRelationship

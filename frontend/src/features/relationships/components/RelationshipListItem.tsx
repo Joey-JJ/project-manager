@@ -1,5 +1,5 @@
-import type { Relationship } from '../api/useRelationships'
-import { RelationshipSentence } from './RelationshipSentence'
+import { RelationshipSentence } from '@/shared/components/RelationshipSentence'
+import type { Relationship } from '@/shared/model/useRelationships'
 import { RenameRelationshipDialog } from './RenameRelationshipDialog'
 
 interface RelationshipListItemProps {

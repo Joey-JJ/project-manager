@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { LoadStatus } from '@/shared/components/LoadStatus'
+import { useRelationships } from '@/shared/model/useRelationships'
 import { useTypes } from '@/shared/model/useTypes'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
-import { useRelationships } from './api/useRelationships'
 import { CreateRelationshipDialog } from './components/CreateRelationshipDialog'
 import { RelationshipListItem } from './components/RelationshipListItem'
 
