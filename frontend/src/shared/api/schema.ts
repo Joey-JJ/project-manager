@@ -212,6 +212,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/workspaces/{workspaceId}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetRules"];
+        put?: never;
+        post: operations["CreateRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/workspaces/{workspaceId}/rules/{ruleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChangeRule"];
+        post?: never;
+        delete: operations["DeleteRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/workspaces/{workspaceId}/types": {
         parameters: {
             query?: never;
@@ -367,6 +399,28 @@ export interface components {
         ChangeMemberRoleRequest: {
             role: components["schemas"]["MemberRole"];
         };
+        ChangeRuleRequest: {
+            /** Format: uuid */
+            propertyId?: null | string;
+            /** Format: uuid */
+            relationshipId?: null | string;
+            side?: null | components["schemas"]["Side"];
+            /** Format: uuid */
+            conditionPropertyId?: null | string;
+            conditionValue?: null | string;
+        };
+        ConditionDetails: {
+            /** Format: uuid */
+            propertyId: string;
+            propertyName: string;
+            value: string;
+            optionName: null | string;
+        };
+        ConnectedType: {
+            /** Format: uuid */
+            typeId: string;
+            typeName: string;
+        };
         CreateEntityRequest: {
             name: string;
             values: {
@@ -413,6 +467,20 @@ export interface components {
             inverseName?: null | string;
         };
         CreateRelationshipResponse: {
+            /** Format: uuid */
+            id: string;
+        };
+        CreateRuleRequest: {
+            /** Format: uuid */
+            propertyId?: null | string;
+            /** Format: uuid */
+            relationshipId?: null | string;
+            side?: null | components["schemas"]["Side"];
+            /** Format: uuid */
+            conditionPropertyId?: null | string;
+            conditionValue?: null | string;
+        };
+        CreateRuleResponse: {
             /** Format: uuid */
             id: string;
         };
@@ -465,6 +533,9 @@ export interface components {
         };
         GetRelationshipsResponse: {
             relationships: components["schemas"]["RelationshipDetails"][];
+        };
+        GetRulesResponse: {
+            rules: components["schemas"]["RuleDetails"][];
         };
         GetTypeResponse: {
             /** Format: uuid */
@@ -572,6 +643,31 @@ export interface components {
         ReorderOptionsRequest: {
             optionIds: string[];
         };
+        RequiredProperty: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        RequiredRelationship: {
+            /** Format: uuid */
+            id: string;
+            side: components["schemas"]["Side"];
+            name: string;
+            source: components["schemas"]["ConnectedType"];
+            target: components["schemas"]["ConnectedType"];
+        };
+        RuleDetails: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            typeId: string;
+            typeName: string;
+            property: null | components["schemas"]["RequiredProperty"];
+            relationship: null | components["schemas"]["RequiredRelationship"];
+            condition: null | components["schemas"]["ConditionDetails"];
+        };
+        /** @enum {unknown} */
+        Side: "source" | "target" | null;
         SignUpRequest: {
             fullName: string;
             username: string;
@@ -1492,6 +1588,235 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetRules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetRulesResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateRuleResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChangeRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspaceId: string;
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    DeleteRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspaceId: string;
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

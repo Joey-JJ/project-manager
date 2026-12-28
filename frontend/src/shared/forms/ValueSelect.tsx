@@ -1,4 +1,5 @@
 import type { Ref } from 'react'
+import type { SelectableValue } from '@/shared/model/values'
 import {
   Select,
   SelectContent,
@@ -6,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shared/ui/select'
-import type { SelectableValue } from '../values'
 
 interface ValueSelectProps {
   id?: string

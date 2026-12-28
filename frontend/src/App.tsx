@@ -12,6 +12,7 @@ import { EntitiesPage } from '@/features/entities/EntitiesPage'
 import { EntityPage } from '@/features/entities/EntityPage'
 import { MembersPage } from '@/features/members/MembersPage'
 import { RelationshipsPage } from '@/features/relationships/RelationshipsPage'
+import { RulesPage } from '@/features/rules/RulesPage'
 import { OptionsPage } from '@/features/types/OptionsPage'
 import { TypePage } from '@/features/types/TypePage'
 import { TypesPage } from '@/features/types/TypesPage'
@@ -77,6 +78,7 @@ const router = createBrowserRouter([
                         element: <OptionsPage />,
                       },
                       { path: 'relationships', element: <RelationshipsPage /> },
+                      { path: 'rules', element: <RulesPage /> },
                       { path: '*', element: <NotFoundPage /> },
                     ],
                   },

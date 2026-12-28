@@ -242,6 +242,57 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.ToTable("Relationships");
                 });
 
+            modelBuilder.Entity("ProjectManager.Api.Domain.Rule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ConditionOptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ConditionPropertyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool?>("ConditionYesNo")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("EntityTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("PropertyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("RelationshipId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Side")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConditionOptionId");
+
+                    b.HasIndex("ConditionPropertyId");
+
+                    b.HasIndex("EntityTypeId");
+
+                    b.HasIndex("RelationshipId");
+
+                    b.HasIndex("PropertyId", "RelationshipId", "Side", "ConditionPropertyId", "ConditionOptionId", "ConditionYesNo")
+                        .IsUnique();
+
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("PropertyId", "RelationshipId", "Side", "ConditionPropertyId", "ConditionOptionId", "ConditionYesNo"), false);
+
+                    b.ToTable("Rules", t =>
+                        {
+                            t.HasCheckConstraint("CK_Rules_Condition", "num_nonnulls(\"ConditionOptionId\", \"ConditionYesNo\") = num_nonnulls(\"ConditionPropertyId\")\nAND (\"ConditionPropertyId\" IS NULL OR \"RelationshipId\" IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_Rules_PropertyOrRelationship", "num_nonnulls(\"PropertyId\", \"RelationshipId\") = 1\nAND (\"RelationshipId\" IS NULL) = (\"Side\" IS NULL)");
+                        });
+                });
+
             modelBuilder.Entity("ProjectManager.Api.Domain.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -467,6 +518,35 @@ namespace ProjectManager.Api.Common.Database.Migrations
                         .HasForeignKey("WorkspaceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Rule", b =>
+                {
+                    b.HasOne("ProjectManager.Api.Domain.Option", null)
+                        .WithMany()
+                        .HasForeignKey("ConditionOptionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("ProjectManager.Api.Domain.Property", null)
+                        .WithMany()
+                        .HasForeignKey("ConditionPropertyId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("ProjectManager.Api.Domain.EntityType", null)
+                        .WithMany()
+                        .HasForeignKey("EntityTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjectManager.Api.Domain.Property", null)
+                        .WithMany()
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("ProjectManager.Api.Domain.Relationship", null)
+                        .WithMany()
+                        .HasForeignKey("RelationshipId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.Value", b =>

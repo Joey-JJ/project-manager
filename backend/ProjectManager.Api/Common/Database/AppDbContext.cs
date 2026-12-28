@@ -15,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUser
     public DbSet<Value> Values => Set<Value>();
     public DbSet<Relationship> Relationships => Set<Relationship>();
     public DbSet<Link> Links => Set<Link>();
+    public DbSet<Rule> Rules => Set<Rule>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

@@ -4,9 +4,9 @@ import { applyApiError } from '@/shared/forms/applyApiError'
 import { FormField } from '@/shared/forms/FormField'
 import { cn } from '@/shared/lib/utils'
 import type { Property } from '@/shared/model/useType'
+import type { Member } from '@/shared/model/values'
 import { Button, buttonVariants } from '@/shared/ui/button'
 import type { EntityFormValues } from '../entityFormValues'
-import type { Member } from '../values'
 import { ValueField } from './ValueField'
 
 interface EntityFormProps {
