@@ -113,6 +113,7 @@ npm run generate-api
 - Use those instead of building your own button, input or dialog.
 - Colours and spacing come from the theme, with no one-off values.
 - Everything works with a keyboard, and every input has a label.
+- Drag and drop uses `@dnd-kit/react`, because it also works with a keyboard and a screen reader. See `features/entities/components/Board.tsx`.
 
 ## Code style
 
