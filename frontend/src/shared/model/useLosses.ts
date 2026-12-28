@@ -27,6 +27,7 @@ export function useLosses<TResponse extends { ruleIds: string[] }>(
   isWarningOpen: boolean,
 ): LossesQuery<TResponse> {
   return useQuery({
+    // Not below the key of the part, because that's loaded again after deleting it, when there are no losses to load
     queryKey: ['workspaces', workspaceId, 'losses', partPath],
     queryFn: async () => {
       const [losses, { rules }, { relationships }] = await Promise.all([

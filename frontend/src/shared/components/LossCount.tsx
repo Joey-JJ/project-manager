@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 interface LossCountProps {
-  /** Which data is lost, such as "This also deletes every permit". */
+  /** Which data is lost, such as "This deletes every permit". */
   children: ReactNode
   count: number
 }
