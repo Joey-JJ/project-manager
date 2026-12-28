@@ -16,7 +16,7 @@ public class DeleteEntityHandler(AppDbContext db)
         if (entity is null)
             return Error.NotFound("This doesn't exist anymore.");
 
-        // The database deletes its values along with it
+        // The database deletes its values and links along with it
         db.Entities.Remove(entity);
         await db.SaveChangesAsync(ct);
 
