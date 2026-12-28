@@ -12,7 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUser
 
         builder.Entity<User>(user =>
         {
-            user.Property(u => u.FullName).HasMaxLength(100);
+            user.Property(u => u.FullName).HasMaxLength(User.FullNameMaxLength);
 
             // Identity checks this before saving, but only an index also stops simultaneous sign-ups
             user.HasIndex(u => u.NormalizedEmail).HasDatabaseName("EmailIndex").IsUnique();

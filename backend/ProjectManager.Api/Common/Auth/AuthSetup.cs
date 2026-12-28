@@ -15,12 +15,10 @@ public static class AuthSetup
             .AddIdentityCore<User>(options =>
             {
                 options.User.RequireUniqueEmail = true;
-                // Without @, a username can never be mistaken for an email address
-                options.User.AllowedUserNameCharacters =
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._";
+                options.User.AllowedUserNameCharacters = User.UsernameCharacters;
 
                 // Length does more for a password than required symbols and digits
-                options.Password.RequiredLength = 12;
+                options.Password.RequiredLength = User.PasswordMinLength;
                 options.Password.RequireDigit = false;
                 options.Password.RequireLowercase = false;
                 options.Password.RequireUppercase = false;
