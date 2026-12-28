@@ -563,7 +563,7 @@ export interface components {
         };
         GetGapCountResponse: {
             /** Format: int32 */
-            count: number | string;
+            count: number;
         };
         GetGapsResponse: {
             gaps: components["schemas"]["GapDetails"][];
@@ -605,7 +605,7 @@ export interface components {
             type?: null | string;
             title?: null | string;
             /** Format: int32 */
-            status?: null | number | string;
+            status?: null | number;
             detail?: null | string;
             instance?: null | string;
             errors?: {
@@ -647,7 +647,7 @@ export interface components {
             type?: null | string;
             title?: null | string;
             /** Format: int32 */
-            status?: null | number | string;
+            status?: null | number;
             detail?: null | string;
             instance?: null | string;
         };
