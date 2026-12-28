@@ -123,7 +123,7 @@ public class CreateTypeHandler(AppDbContext db)
             t => t.WorkspaceId == type.WorkspaceId && t.Name == type.Name, ct);
 
         if (nameTaken)
-            return Error.Conflict("A type with this name already exists.");
+            return Error.Conflict("A type with this name already exists.", nameof(command.Name));
 
         db.EntityTypes.Add(type);
         await db.SaveChangesAsync(ct);
@@ -136,6 +136,7 @@ public class CreateTypeHandler(AppDbContext db)
 ## Data access
 
 - Each table has its own setup in `Common/Database/Configurations/`, which is picked up automatically.
+- Names that must be unique have a unique index and the collation `Collations.CaseInsensitive`, so "Permit" and "permit" count as the same. Queries on them need nothing extra.
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
 - Never return a database class from the API.

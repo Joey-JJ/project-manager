@@ -8,10 +8,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUser
 {
     public DbSet<Workspace> Workspaces => Set<Workspace>();
     public DbSet<Member> Members => Set<Member>();
+    public DbSet<EntityType> EntityTypes => Set<EntityType>();
+    public DbSet<Property> Properties => Set<Property>();
+    public DbSet<Option> Options => Set<Option>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.HasCollation(
+            Collations.CaseInsensitive, locale: "und-u-ks-level2", provider: "icu", deterministic: false);
 
         // Every table has its own file in Configurations/
         builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
