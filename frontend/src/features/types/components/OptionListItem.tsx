@@ -1,13 +1,15 @@
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
-import type { Option } from '@/shared/model/useType'
+import type { Option, Property } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
 import { useRenameOption } from '../api/useRenameOption'
+import { DeleteOptionDialog } from './DeleteOptionDialog'
 import { NameDialog } from './NameDialog'
 
 interface OptionListItemProps {
   workspaceId: string
   typeId: string
-  propertyId: string
+  typeName: string
+  property: Property
   option: Option
   /** Left out when the option can't move in that direction now. */
   onMoveUp?: () => void
@@ -17,12 +19,13 @@ interface OptionListItemProps {
 export function OptionListItem({
   workspaceId,
   typeId,
-  propertyId,
+  typeName,
+  property,
   option,
   onMoveUp,
   onMoveDown,
 }: OptionListItemProps) {
-  const renameOption = useRenameOption(workspaceId, typeId, propertyId, option.id)
+  const renameOption = useRenameOption(workspaceId, typeId, property.id, option.id)
 
   return (
     <li className="flex items-center gap-4 px-4 py-2">
@@ -61,6 +64,13 @@ export function OptionListItem({
           submitLabel="Rename"
           name={option.name}
           onSubmit={renameOption.mutateAsync}
+        />
+        <DeleteOptionDialog
+          workspaceId={workspaceId}
+          typeId={typeId}
+          typeName={typeName}
+          property={property}
+          option={option}
         />
       </div>
     </li>

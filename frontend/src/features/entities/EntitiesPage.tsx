@@ -22,7 +22,7 @@ export function EntitiesPage() {
   const typeQuery = useType(workspaceId, typeId)
   const membersQuery = useMembers(workspaceId)
   const entitiesQuery = useEntities(workspaceId, typeId)
-  const view = useListView()
+  const view = useListView(typeQuery.data?.properties)
 
   if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />

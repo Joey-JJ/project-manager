@@ -35,7 +35,8 @@ export function ValueSelect({
   return (
     <Select
       items={items}
-      value={value || null}
+      // An option can be deleted while it's still in a form or a URL
+      value={values.some((selectable) => selectable.value === value) ? value : null}
       onValueChange={(newValue: string | null) => onChange(newValue ?? '')}
     >
       <SelectTrigger className="w-full" {...triggerProps}>

@@ -1,17 +1,18 @@
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
-import type { Option } from '@/shared/model/useType'
+import type { Property } from '@/shared/model/useType'
 import { useReorderOptions } from '../api/useReorderOptions'
 import { OptionListItem } from './OptionListItem'
 
 interface OptionListProps {
   workspaceId: string
   typeId: string
-  propertyId: string
-  options: Option[]
+  typeName: string
+  property: Property
 }
 
-export function OptionList({ workspaceId, typeId, propertyId, options }: OptionListProps) {
-  const reorderOptions = useReorderOptions(workspaceId, typeId, propertyId)
+export function OptionList({ workspaceId, typeId, typeName, property }: OptionListProps) {
+  const reorderOptions = useReorderOptions(workspaceId, typeId, property.id)
+  const { options } = property
   const { error, isPending } = reorderOptions
 
   const swap = (index: number, otherIndex: number) => {
@@ -34,7 +35,8 @@ export function OptionList({ workspaceId, typeId, propertyId, options }: OptionL
             key={option.id}
             workspaceId={workspaceId}
             typeId={typeId}
-            propertyId={propertyId}
+            typeName={typeName}
+            property={property}
             option={option}
             onMoveUp={isPending || index === 0 ? undefined : () => swap(index, index - 1)}
             onMoveDown={

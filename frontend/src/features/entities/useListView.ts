@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router'
+import type { Property } from '@/shared/model/useType'
 
 /** Stands for the built-in name, next to the IDs of the properties. */
 export const nameColumn = 'name'
@@ -6,11 +7,20 @@ export const nameColumn = 'name'
 const sortParameter = 'sort'
 const orderParameter = 'order'
 
-/** How a list of entities is filtered and sorted. It's kept in the URL, under the name or a property's ID. */
-export function useListView() {
+/**
+ * How a list of entities is filtered and sorted. It's kept in the URL, under the name or a property's ID.
+ *
+ * @param properties The properties of the type, or undefined while they're loading.
+ */
+export function useListView(properties: Property[] = []) {
   const [parameters, setParameters] = useSearchParams()
-  const sortedColumn = parameters.get(sortParameter) ?? nameColumn
-  const descending = parameters.get(orderParameter) === 'desc'
+  const requestedColumn = parameters.get(sortParameter) ?? nameColumn
+  // Back to the usual order when the property in the URL was deleted
+  const sortedColumn = properties.some(({ id }) => id === requestedColumn)
+    ? requestedColumn
+    : nameColumn
+  const descending =
+    requestedColumn === sortedColumn && parameters.get(orderParameter) === 'desc'
 
   const change = (update: (next: URLSearchParams) => void) => {
     const next = new URLSearchParams(parameters)

@@ -603,6 +603,7 @@ export interface components {
         GetPropertyLossesResponse: {
             /** Format: int32 */
             entityCount: number;
+            optionNames: string[];
             ruleIds: string[];
         };
         GetRelationshipLossesResponse: {

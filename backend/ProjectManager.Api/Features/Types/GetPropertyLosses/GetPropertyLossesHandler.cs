@@ -9,21 +9,28 @@ public class GetPropertyLossesHandler(AppDbContext db)
 {
     public async Task<Result<GetPropertyLossesResponse>> Handle(GetPropertyLossesQuery query, CancellationToken ct)
     {
-        var losses = await db.Properties
-            .AsNoTracking()
-            .Where(p => p.Id == query.PropertyId
-                && db.EntityTypes.Any(t =>
-                    t.Id == p.EntityTypeId && t.Id == query.TypeId && t.WorkspaceId == query.WorkspaceId))
-            .Select(p => new GetPropertyLossesResponse(
-                db.Values.Count(v => v.PropertyId == p.Id),
-                db.Rules
-                    .Where(r => r.PropertyId == p.Id || r.ConditionPropertyId == p.Id)
-                    .Select(r => r.Id)
-                    .ToList()))
-            .SingleOrDefaultAsync(ct);
+        var propertyExists = await db.EntityTypes.AnyAsync(
+            t => t.Id == query.TypeId
+                && t.WorkspaceId == query.WorkspaceId
+                && t.Properties.Any(p => p.Id == query.PropertyId),
+            ct);
 
-        return losses is null
-            ? Error.NotFound("This property doesn't exist anymore.")
-            : losses;
+        if (!propertyExists)
+            return Error.NotFound("This property doesn't exist anymore.");
+
+        var entityCount = await db.Values.CountAsync(v => v.PropertyId == query.PropertyId, ct);
+
+        var optionNames = await db.Options
+            .Where(o => o.PropertyId == query.PropertyId)
+            .OrderBy(o => o.Position)
+            .Select(o => o.Name)
+            .ToListAsync(ct);
+
+        var ruleIds = await db.Rules
+            .Where(r => r.PropertyId == query.PropertyId || r.ConditionPropertyId == query.PropertyId)
+            .Select(r => r.Id)
+            .ToListAsync(ct);
+
+        return new GetPropertyLossesResponse(entityCount, optionNames, ruleIds);
     }
 }
