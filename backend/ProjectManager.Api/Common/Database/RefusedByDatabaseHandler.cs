@@ -16,7 +16,7 @@ public class RefusedByDatabaseHandler(ILogger<RefusedByDatabaseHandler> logger) 
         if (ToError(exception) is not { } error)
             return false;
 
-        // A mistake in our own code can look the same, and would otherwise go unnoticed
+        // A mistake in our own code can look the same, and EF Core doesn't log all of them itself
         logger.LogWarning(exception, "The database refused a change or a query");
         await error.ToProblem().ExecuteAsync(context);
         return true;
@@ -27,6 +27,9 @@ public class RefusedByDatabaseHandler(ILogger<RefusedByDatabaseHandler> logger) 
         // What had to be changed is already gone
         DbUpdateConcurrencyException => SimultaneousChange(),
         DbUpdateException { InnerException: PostgresException postgres } => ToError(postgres),
+        // EF Core wraps errors that can go away by trying again, such as a deadlock
+        InvalidOperationException { InnerException: DbUpdateException or PostgresException } =>
+            ToError(exception.InnerException),
         PostgresException postgres => ToError(postgres),
         _ => null,
     };
@@ -35,6 +38,8 @@ public class RefusedByDatabaseHandler(ILogger<RefusedByDatabaseHandler> logger) 
     {
         // It was added, or what it refers to was deleted, after the handler checked that
         PostgresErrorCodes.UniqueViolation or PostgresErrorCodes.ForeignKeyViolation => SimultaneousChange(),
+        // Two changes waited for each other, so the database cancelled one of them
+        PostgresErrorCodes.DeadlockDetected => SimultaneousChange(),
         // PostgreSQL can't store the NUL character, which JSON does allow
         PostgresErrorCodes.CharacterNotInRepertoire =>
             Error.Validation("The text contains a character that can't be saved."),
