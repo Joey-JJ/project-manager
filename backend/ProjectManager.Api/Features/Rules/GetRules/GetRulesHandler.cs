@@ -32,7 +32,6 @@ public class GetRulesHandler(AppDbContext db)
                                 relationship.Id,
                                 rule.Side!.Value, // Always filled in together with the relationship
                                 relationship.Name,
-                                relationship.InverseName,
                                 new ConnectedType(source.Id, source.Name),
                                 new ConnectedType(target.Id, target.Name)))
                         .SingleOrDefault(),

@@ -593,7 +593,6 @@ export interface components {
             id: string;
             side: components["schemas"]["Side"];
             name: string;
-            inverseName: null | string;
             source: components["schemas"]["ConnectedType"];
             target: components["schemas"]["ConnectedType"];
         };

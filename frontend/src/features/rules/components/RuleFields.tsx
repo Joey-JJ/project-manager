@@ -92,7 +92,10 @@ export function RuleFields({ form, workspaceId, types, relationships }: RuleFiel
               value !== '' || values.relationshipId !== '' || 'Choose a property or a relationship.',
           }}
           render={({ field, fieldState }) => (
-            <FieldLayout label="must have" error={fieldState.error?.message}>
+            <FieldLayout
+              label="must have"
+              error={(fieldState.error ?? form.formState.errors.relationshipId)?.message}
+            >
               {(layoutProps) => (
                 <RequiredSelect
                   {...layoutProps}

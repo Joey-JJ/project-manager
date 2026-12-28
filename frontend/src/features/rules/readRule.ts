@@ -51,15 +51,11 @@ export function readRequiredLink(
   const link = [words('at least one '), name(getLinkedType(relationship, side).typeName)]
   if (!isAmbiguous(relationship, relationships)) return link
 
-  if (side === 'source') return [...link, words(` that it ${relationship.name}`)]
-
+  // Never the inverse name, because two relationships between the same types can have the same one
+  const { name: relationshipName } = relationship
   return [
     ...link,
-    words(
-      relationship.inverseName
-        ? ` that it ${relationship.inverseName}`
-        : ` that ${relationship.name} it`,
-    ),
+    words(side === 'source' ? ` that it ${relationshipName}` : ` that ${relationshipName} it`),
   ]
 }
 

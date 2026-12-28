@@ -26,11 +26,10 @@ public record RequiredProperty(Guid Id, string Name);
 /// <param name="Id">The relationship's ID.</param>
 /// <param name="Side">The side that the rule applies to. The linked entities are on the other side.</param>
 /// <param name="Name">How it reads from the source to the target.</param>
-/// <param name="InverseName">How it reads from the target to the source, if the modeller gave it one.</param>
 /// <param name="Source">The type on the source's side.</param>
 /// <param name="Target">The type on the target's side.</param>
 public record RequiredRelationship(
-    Guid Id, Side Side, string Name, string? InverseName, ConnectedType Source, ConnectedType Target);
+    Guid Id, Side Side, string Name, ConnectedType Source, ConnectedType Target);
 
 public record ConnectedType(Guid TypeId, string TypeName);
 
