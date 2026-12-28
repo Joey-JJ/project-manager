@@ -8,6 +8,7 @@ using ProjectManager.Api.Features.Entities;
 using ProjectManager.Api.Features.Health;
 using ProjectManager.Api.Features.Members;
 using ProjectManager.Api.Features.Relationships;
+using ProjectManager.Api.Features.Rules;
 using ProjectManager.Api.Features.Types;
 using ProjectManager.Api.Features.Workspaces;
 
@@ -28,6 +29,7 @@ builder.Services.AddEntitiesFeature();
 builder.Services.AddHealthFeature();
 builder.Services.AddMembersFeature();
 builder.Services.AddRelationshipsFeature();
+builder.Services.AddRulesFeature();
 builder.Services.AddTypesFeature();
 builder.Services.AddWorkspacesFeature();
 
@@ -55,6 +57,7 @@ app.MapEntitiesFeature();
 app.MapHealthFeature();
 app.MapMembersFeature();
 app.MapRelationshipsFeature();
+app.MapRulesFeature();
 app.MapTypesFeature();
 app.MapWorkspacesFeature();
 
