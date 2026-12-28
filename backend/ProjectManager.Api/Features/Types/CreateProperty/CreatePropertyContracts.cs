@@ -11,6 +11,8 @@ public record CreatePropertyRequest(
 
     // Without this, a request that leaves it out would create a text property
     [property: JsonRequired]
+    // JSON can combine several names into a value that doesn't exist, such as "choice, number"
+    [EnumDataType(typeof(PropertyType), ErrorMessage = "Choose a property type.")]
     PropertyType PropertyType);
 
 public record CreatePropertyCommand(Guid WorkspaceId, Guid TypeId, string Name, PropertyType PropertyType);

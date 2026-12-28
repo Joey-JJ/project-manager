@@ -11,7 +11,7 @@ public class Property
     {
         EntityTypeId = entityTypeId;
         Name = Guard.Text(name, NameMaxLength);
-        PropertyType = propertyType;
+        PropertyType = Guard.Defined(propertyType);
     }
 
     // For EF Core, which fills in the properties right after this
