@@ -3,13 +3,21 @@ import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 
 /** The entries in the sidebar of a workspace. Every feature with its own screens adds them here. */
 export function WorkspaceNavigation() {
-  const { id } = useCurrentWorkspace()
+  const { id, role } = useCurrentWorkspace()
 
   return (
     <nav aria-label="Workspace" className="flex flex-col gap-1">
       <NavigationItem to={`/workspaces/${id}`} end>
         Home
       </NavigationItem>
+      {role === 'modeller' && (
+        <div role="group" aria-labelledby="settings" className="mt-4 flex flex-col gap-1">
+          <p id="settings" className="px-2.5 text-xs font-medium text-muted-foreground">
+            Settings
+          </p>
+          <NavigationItem to={`/workspaces/${id}/settings/types`}>Types</NavigationItem>
+        </div>
+      )}
     </nav>
   )
 }

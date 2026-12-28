@@ -21,6 +21,7 @@ src/
     components/      other components that several features use
     forms/           form fields and their errors
     workspace/       the current workspace
+    model/           hooks for the workspace's model that several features use
     lib/             small helpers
   App.tsx            providers and routes
   WorkspaceNavigation.tsx   entries in the sidebar of a workspace
@@ -34,10 +35,10 @@ src/
 
 ## Server data
 
-We use TanStack Query for everything that comes from the API. Components never call `fetch` or the API client themselves; they use a hook from the feature's `api/` folder.
+We use TanStack Query for everything that comes from the API. Components never call `fetch` or the API client themselves; they use a hook from the feature's `api/` folder, or from `shared/` when several features need it.
 
 ```ts
-// features/types/api/useTypes.ts
+// shared/model/useTypes.ts
 export function useTypes(workspaceId: string) {
   return useQuery({
     queryKey: ['workspaces', workspaceId, 'types'],
@@ -101,6 +102,7 @@ npm run generate-api
 - Routes use React Router and are defined in one place.
 - Everything in a workspace lives under `/workspaces/:workspaceId`. Add those routes as children of `WorkspaceLayout` in `App.tsx`, and their sidebar entries to `WorkspaceNavigation.tsx`.
 - Pages inside a workspace get its ID, name and the current user's role from `useCurrentWorkspace()`. Hide what a contributor can't do with `role === 'modeller'`; the back end does the real check.
+- Settings live under `/workspaces/:workspaceId/settings`. Add those routes as children of `RequireModeller`.
 - Forms use React Hook Form. The API's field errors appear next to the fields they belong to.
 - The back end always has the final say on validation. Front-end checks only give faster feedback.
 
