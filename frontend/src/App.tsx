@@ -6,6 +6,7 @@ import { VisitorOnly } from '@/features/accounts/components/VisitorOnly'
 import { LogInPage } from '@/features/accounts/LogInPage'
 import { SignUpPage } from '@/features/accounts/SignUpPage'
 import { MembersPage } from '@/features/members/MembersPage'
+import { RelationshipsPage } from '@/features/relationships/RelationshipsPage'
 import { OptionsPage } from '@/features/types/OptionsPage'
 import { TypePage } from '@/features/types/TypePage'
 import { TypesPage } from '@/features/types/TypesPage'
@@ -65,6 +66,7 @@ const router = createBrowserRouter([
                         path: 'types/:typeId/properties/:propertyId/options',
                         element: <OptionsPage />,
                       },
+                      { path: 'relationships', element: <RelationshipsPage /> },
                       { path: '*', element: <NotFoundPage /> },
                     ],
                   },
