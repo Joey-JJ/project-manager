@@ -1,15 +1,15 @@
 import { useParams } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
 import { LoadStatus } from '@/shared/components/LoadStatus'
+import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { UpLink } from '@/shared/components/UpLink'
+import { useType } from '@/shared/model/useType'
 import { Button } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useRenameType } from './api/useRenameType'
-import { useType } from './api/useType'
 import { CreatePropertyDialog } from './components/CreatePropertyDialog'
 import { NameDialog } from './components/NameDialog'
-import { NotFoundMessage } from './components/NotFoundMessage'
 import { PropertyListItem } from './components/PropertyListItem'
-import { UpLink } from './components/UpLink'
 
 export function TypePage() {
   const { id: workspaceId } = useCurrentWorkspace()

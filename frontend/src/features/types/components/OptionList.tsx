@@ -1,6 +1,6 @@
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
+import type { Option } from '@/shared/model/useType'
 import { useReorderOptions } from '../api/useReorderOptions'
-import type { Option } from '../api/useType'
 import { OptionListItem } from './OptionListItem'
 
 interface OptionListProps {

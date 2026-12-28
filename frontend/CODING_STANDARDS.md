@@ -20,7 +20,7 @@ src/
     ui/              base components (shadcn/ui)
     components/      other components that several features use
     forms/           form fields and their errors
-    workspace/       the current workspace
+    workspace/       the current workspace and its members
     model/           hooks for the workspace's model that several features use
     lib/             small helpers
   App.tsx            providers and routes
