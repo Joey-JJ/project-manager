@@ -1,3 +1,4 @@
+import type { Side } from '@/shared/model/readRelationship'
 import type { Rule } from '@/shared/model/useRules'
 import type { CreateRuleRequest } from './api/useCreateRule'
 
@@ -6,7 +7,7 @@ export interface RuleFormValues {
   typeId: string
   propertyId: string
   relationshipId: string
-  side: 'source' | 'target' | ''
+  side: Side | ''
   conditionPropertyId: string
   conditionValue: string
 }

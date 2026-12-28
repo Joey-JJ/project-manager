@@ -1,4 +1,6 @@
-export type Side = 'source' | 'target'
+import type { components } from '@/shared/api/schema'
+
+export type Side = NonNullable<components['schemas']['Side']>
 
 /** What a relationship needs to be read as a sentence, so one that is still being filled in works too. */
 export interface ReadableRelationship {

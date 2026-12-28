@@ -1,7 +1,9 @@
 import type { components } from '@/shared/api/schema'
+import type { Side } from '@/shared/model/readRelationship'
 import type { Relationship } from '@/shared/model/useRelationships'
 
-type Side = components['schemas']['Side']
+// The API's type allows null, although a rule about a relationship always has a side
+type RuleSide = Side | null
 type ConnectedRelationship = Omit<components['schemas']['RequiredRelationship'], 'side'>
 
 /** What a rule needs to be read as a sentence, so one that is still being put together works too. */
@@ -20,7 +22,7 @@ const name = (text: string): RulePart => ({ text, isName: true })
 const words = (text: string): RulePart => ({ text, isName: false })
 
 /** The type on the other side of the relationship, which the linked entities belong to. */
-export function getLinkedType(relationship: ConnectedRelationship, side: Side) {
+export function getLinkedType(relationship: ConnectedRelationship, side: RuleSide) {
   return side === 'source' ? relationship.target : relationship.source
 }
 
@@ -45,7 +47,7 @@ function isAmbiguous(relationship: ConnectedRelationship, relationships: Relatio
 /** The links a rule requires, such as "at least one Permit", or "at least one Permit that it requires" if needed. */
 export function readRequiredLink(
   relationship: ConnectedRelationship,
-  side: Side,
+  side: RuleSide,
   relationships: Relationship[],
 ): RulePart[] {
   const link = [words('at least one '), name(getLinkedType(relationship, side).typeName)]

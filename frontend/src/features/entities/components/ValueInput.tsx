@@ -1,9 +1,10 @@
 import type { Ref } from 'react'
 import { ValueSelect } from '@/shared/forms/ValueSelect'
 import type { Property } from '@/shared/model/useType'
-import { getSelectableValues, type Member } from '@/shared/model/values'
+import { getSelectableValues } from '@/shared/model/values'
 import { Input } from '@/shared/ui/input'
 import { Textarea } from '@/shared/ui/textarea'
+import type { Member } from '@/shared/workspace/useMembers'
 
 interface ValueInputProps {
   id?: string

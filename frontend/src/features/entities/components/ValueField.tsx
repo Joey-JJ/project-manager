@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useController, type Control } from 'react-hook-form'
 import { FieldLayout } from '@/shared/forms/FieldLayout'
 import type { Property } from '@/shared/model/useType'
-import type { Member } from '@/shared/model/values'
+import type { Member } from '@/shared/workspace/useMembers'
 import type { EntityFormValues } from '../entityFormValues'
 import { ValueInput } from './ValueInput'
 

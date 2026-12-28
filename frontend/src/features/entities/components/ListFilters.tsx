@@ -1,7 +1,6 @@
 import { PlusIcon } from 'lucide-react'
 import { FormField } from '@/shared/forms/FormField'
 import type { Property } from '@/shared/model/useType'
-import type { Member } from '@/shared/model/values'
 import { Button } from '@/shared/ui/button'
 import {
   DropdownMenu,
@@ -9,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu'
+import type { Member } from '@/shared/workspace/useMembers'
 import { nameColumn, type ListView } from '../useListView'
 import { PropertyFilter } from './PropertyFilter'
 

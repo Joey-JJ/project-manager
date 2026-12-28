@@ -1,6 +1,7 @@
 import { compareText } from '@/shared/lib/compareText'
 import type { Property } from '@/shared/model/useType'
-import { formatValue, getSelectableValues, type Member } from '@/shared/model/values'
+import { formatValue, getSelectableValues } from '@/shared/model/values'
+import type { Member } from '@/shared/workspace/useMembers'
 import type { Entity } from './api/useEntities'
 
 type Compare<T> = (a: T, b: T) => number

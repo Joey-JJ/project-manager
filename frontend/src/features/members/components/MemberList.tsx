@@ -1,11 +1,11 @@
 import { getErrorMessage } from '@/shared/api/getErrorMessage'
-import type { components } from '@/shared/api/schema'
+import type { Member } from '@/shared/workspace/useMembers'
 import { useChangeMemberRole } from '../api/useChangeMemberRole'
 import { RoleSelect } from './RoleSelect'
 
 interface MemberListProps {
   workspaceId: string
-  members: components['schemas']['MemberListItem'][]
+  members: Member[]
 }
 
 export function MemberList({ workspaceId, members }: MemberListProps) {
