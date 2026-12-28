@@ -1,15 +1,15 @@
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
-import { cn } from '@/shared/lib/utils'
 import { useType } from '@/shared/model/useType'
-import { Button, buttonVariants } from '@/shared/ui/button'
+import { Button } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useMembers } from '@/shared/workspace/useMembers'
 import { useEntities } from './api/useEntities'
 import { EntityTable } from './components/EntityTable'
 import { ListFilters } from './components/ListFilters'
+import { TypeHeader } from './components/TypeHeader'
 import { containsText, matchesFilter } from './filters'
 import { sortEntities } from './sorting'
 import { typeNameInSentence } from './typeNameInSentence'
@@ -61,12 +61,7 @@ export function EntitiesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="min-w-0 text-2xl font-semibold wrap-anywhere">{name}</h1>
-        <Link to="entities/new" className={cn(buttonVariants({ size: 'lg' }))}>
-          New {typeNameInSentence(name)}
-        </Link>
-      </div>
+      <TypeHeader name={name} typePath={`/workspaces/${workspaceId}/types/${typeId}`} />
       {entities.length === 0 ? (
         <p className="text-muted-foreground">
           There's nothing here yet. Create the first {typeNameInSentence(name)}.
