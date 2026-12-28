@@ -5,7 +5,7 @@ import {
   type FieldValues,
   type UseFormReturn,
 } from 'react-hook-form'
-import { applyApiError } from '@/shared/forms/applyApiError'
+import { applyApiError } from './applyApiError'
 import { Button } from '@/shared/ui/button'
 import {
   Dialog,

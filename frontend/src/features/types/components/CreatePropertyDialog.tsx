@@ -1,11 +1,11 @@
 import { Controller } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import { FieldLayout } from '@/shared/forms/FieldLayout'
+import { FormDialog } from '@/shared/forms/FormDialog'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
 import { useCreateProperty, type CreatePropertyRequest } from '../api/useCreateProperty'
 import { propertyTypes } from '../propertyTypes'
-import { FormDialog } from './FormDialog'
 import { PropertyTypeSelect } from './PropertyTypeSelect'
 
 interface CreatePropertyDialogProps {

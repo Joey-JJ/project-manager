@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
+import { FormDialog } from '@/shared/forms/FormDialog'
 import { FormField } from '@/shared/forms/FormField'
-import { FormDialog } from './FormDialog'
 
 interface NameDialogProps {
   trigger: ReactElement
