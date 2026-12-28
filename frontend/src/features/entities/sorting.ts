@@ -1,11 +1,9 @@
+import { compareText } from '@/shared/lib/compareText'
 import type { Property } from '@/shared/model/useType'
 import { formatValue, getSelectableValues, type Member } from '@/shared/model/values'
 import type { Entity } from './api/useEntities'
 
 type Compare<T> = (a: T, b: T) => number
-
-/** Follows the user's language, and puts "Phase 2" before "Phase 10". */
-export const { compare: compareText } = new Intl.Collator(undefined, { numeric: true })
 
 const compareNames: Compare<Entity> = (a, b) => compareText(a.name, b.name)
 
