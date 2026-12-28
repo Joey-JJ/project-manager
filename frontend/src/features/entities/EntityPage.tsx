@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { isNotFound } from '@/shared/api/isNotFound'
-import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { UpLink } from '@/shared/components/UpLink'
 import { cn } from '@/shared/lib/utils'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
@@ -51,19 +51,17 @@ export function EntityPage() {
     !rulesQuery.data ||
     !gapsQuery.data
   ) {
-    const queries = [
-      typeQuery,
-      membersQuery,
-      entityQuery,
-      relationshipsQuery,
-      linksQuery,
-      rulesQuery,
-      gapsQuery,
-    ]
     return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
+      <QueriesStatus
+        queries={[
+          typeQuery,
+          membersQuery,
+          entityQuery,
+          relationshipsQuery,
+          linksQuery,
+          rulesQuery,
+          gapsQuery,
+        ]}
       />
     )
   }

@@ -1,6 +1,6 @@
 import { CircleCheckIcon } from 'lucide-react'
-import { LoadStatus } from '@/shared/components/LoadStatus'
 import { ModelHint } from '@/shared/components/ModelHint'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { useRelationships } from '@/shared/model/useRelationships'
 import { useRules } from '@/shared/model/useRules'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -14,7 +14,6 @@ export function WhatsMissingPage() {
   const gaps = useGaps(workspaceId)
   const rules = useRules(workspaceId)
   const relationships = useRelationships(workspaceId)
-  const queries = [gaps, rules, relationships]
   const types = gaps.data && rules.data && groupGaps(gaps.data.gaps, rules.data.rules)
 
   return (
@@ -57,12 +56,7 @@ export function WhatsMissingPage() {
           ))}
         </>
       ) : (
-        <LoadStatus
-          failed={queries.some((query) => query.isError)}
-          onRetry={() => {
-            for (const query of queries) if (query.isError) void query.refetch()
-          }}
-        />
+        <QueriesStatus queries={[gaps, rules, relationships]} />
       )}
     </div>
   )

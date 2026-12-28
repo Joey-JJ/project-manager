@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router'
 import { isNotFound } from '@/shared/api/isNotFound'
-import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { UpLink } from '@/shared/components/UpLink'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
@@ -38,13 +38,7 @@ export function EditEntityPage() {
     !entityQuery.data ||
     !entityQuery.isFetchedAfterMount
   ) {
-    const queries = [typeQuery, membersQuery, entityQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, membersQuery, entityQuery]} />
   }
 
   const type = typeQuery.data

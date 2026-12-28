@@ -1,8 +1,8 @@
 import { useParams, useSearchParams } from 'react-router'
 import { isNotFound } from '@/shared/api/isNotFound'
-import { LoadStatus } from '@/shared/components/LoadStatus'
 import { ModelHint } from '@/shared/components/ModelHint'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
+import { QueriesStatus } from '@/shared/components/QueriesStatus'
 import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useType } from '@/shared/model/useType'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -26,13 +26,7 @@ export function BoardPage() {
     return <NotFoundMessage what="type" typesPath={`/workspaces/${workspaceId}`} />
 
   if (!typeQuery.data || !entitiesQuery.data) {
-    const queries = [typeQuery, entitiesQuery]
-    return (
-      <LoadStatus
-        failed={queries.some((query) => query.isError)}
-        onRetry={() => queries.forEach((query) => void query.refetch())}
-      />
-    )
+    return <QueriesStatus queries={[typeQuery, entitiesQuery]} />
   }
 
   const { name, properties } = typeQuery.data
