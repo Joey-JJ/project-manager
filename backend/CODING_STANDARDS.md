@@ -25,7 +25,7 @@ ProjectManager.Api/
 
 - One folder per use case, named after what it does: `CreateType`, `GetTypes`, `DeleteProperty`.
 - Slices never use code from another slice. A little duplication between slices is fine.
-- `Domain/` holds the domain types with their own rules, and logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in.
+- `Domain/` holds the domain types with their own rules, and logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in. When that's too much data to load, the handler passes in queries instead, so the database does the work. See `Gap.Find`.
 - `Common/` holds technical code only, never business logic.
 - Nothing may be specific to one industry or use case. That belongs in the workspace's model.
 
