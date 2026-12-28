@@ -15,6 +15,7 @@ export function WorkspaceNavigation() {
           <p id="settings-navigation" className="px-2.5 text-xs font-medium text-muted-foreground">
             Settings
           </p>
+          <NavigationItem to={`/workspaces/${id}/settings/types`}>Types</NavigationItem>
           <NavigationItem to={`/workspaces/${id}/settings/members`}>Members</NavigationItem>
         </div>
       )}

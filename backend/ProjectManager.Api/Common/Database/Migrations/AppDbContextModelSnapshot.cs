@@ -17,6 +17,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasAnnotation("Npgsql:CollationDefinition:case_insensitive", "und-u-ks-level2,und-u-ks-level2,icu,False")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -86,6 +87,29 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("ProjectManager.Api.Domain.EntityType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .UseCollation("case_insensitive");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkspaceId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("EntityTypes");
+                });
+
             modelBuilder.Entity("ProjectManager.Api.Domain.Member", b =>
                 {
                     b.Property<Guid>("WorkspaceId")
@@ -104,6 +128,60 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Members");
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Option", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .UseCollation("case_insensitive");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("PropertyId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropertyId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Options");
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Property", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EntityTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .UseCollation("case_insensitive");
+
+                    b.Property<string>("PropertyType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntityTypeId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Properties");
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.User", b =>
@@ -220,6 +298,15 @@ namespace ProjectManager.Api.Common.Database.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("ProjectManager.Api.Domain.EntityType", b =>
+                {
+                    b.HasOne("ProjectManager.Api.Domain.Workspace", null)
+                        .WithMany()
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ProjectManager.Api.Domain.Member", b =>
                 {
                     b.HasOne("ProjectManager.Api.Domain.User", null)
@@ -233,6 +320,34 @@ namespace ProjectManager.Api.Common.Database.Migrations
                         .HasForeignKey("WorkspaceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Option", b =>
+                {
+                    b.HasOne("ProjectManager.Api.Domain.Property", null)
+                        .WithMany("Options")
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Property", b =>
+                {
+                    b.HasOne("ProjectManager.Api.Domain.EntityType", null)
+                        .WithMany("Properties")
+                        .HasForeignKey("EntityTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.EntityType", b =>
+                {
+                    b.Navigation("Properties");
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Property", b =>
+                {
+                    b.Navigation("Options");
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.Workspace", b =>

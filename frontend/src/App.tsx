@@ -6,6 +6,9 @@ import { VisitorOnly } from '@/features/accounts/components/VisitorOnly'
 import { LogInPage } from '@/features/accounts/LogInPage'
 import { SignUpPage } from '@/features/accounts/SignUpPage'
 import { MembersPage } from '@/features/members/MembersPage'
+import { OptionsPage } from '@/features/types/OptionsPage'
+import { TypePage } from '@/features/types/TypePage'
+import { TypesPage } from '@/features/types/TypesPage'
 import { RequireMember } from '@/features/workspaces/components/RequireMember'
 import { RequireModeller } from '@/features/workspaces/components/RequireModeller'
 import { CreateWorkspacePage } from '@/features/workspaces/CreateWorkspacePage'
@@ -56,6 +59,12 @@ const router = createBrowserRouter([
                     element: <RequireModeller />,
                     children: [
                       { path: 'members', element: <MembersPage /> },
+                      { path: 'types', element: <TypesPage /> },
+                      { path: 'types/:typeId', element: <TypePage /> },
+                      {
+                        path: 'types/:typeId/properties/:propertyId/options',
+                        element: <OptionsPage />,
+                      },
                       { path: '*', element: <NotFoundPage /> },
                     ],
                   },
