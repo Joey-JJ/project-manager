@@ -12,8 +12,12 @@ export function useUpdateEntity(workspaceId: string, typeId: string, entityId: s
     mutationFn: (request: UpdateEntityRequest) =>
       api.patch(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`, request),
     onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
+        }),
+        // These show the names of the linked entities
+        queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
+      ]),
   })
 }

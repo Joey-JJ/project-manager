@@ -43,7 +43,7 @@ export function EntityTable({ label, entities, properties, members, view }: Enti
             <TableRow key={entity.id}>
               <TableCell className="sticky left-0 max-w-64 truncate bg-background px-3.5 font-medium">
                 <Link
-                  to={`entities/${entity.id}/edit`}
+                  to={`entities/${entity.id}`}
                   className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {entity.name}

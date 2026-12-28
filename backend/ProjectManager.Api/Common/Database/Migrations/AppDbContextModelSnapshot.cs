@@ -131,6 +131,33 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.ToTable("EntityTypes");
                 });
 
+            modelBuilder.Entity("ProjectManager.Api.Domain.Link", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RelationshipId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SourceEntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TargetEntityId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceEntityId");
+
+                    b.HasIndex("TargetEntityId");
+
+                    b.HasIndex("RelationshipId", "SourceEntityId", "TargetEntityId")
+                        .IsUnique();
+
+                    b.ToTable("Links");
+                });
+
             modelBuilder.Entity("ProjectManager.Api.Domain.Member", b =>
                 {
                     b.Property<Guid>("WorkspaceId")
@@ -462,6 +489,27 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasOne("ProjectManager.Api.Domain.Workspace", null)
                         .WithMany()
                         .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjectManager.Api.Domain.Link", b =>
+                {
+                    b.HasOne("ProjectManager.Api.Domain.Relationship", null)
+                        .WithMany()
+                        .HasForeignKey("RelationshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjectManager.Api.Domain.Entity", null)
+                        .WithMany()
+                        .HasForeignKey("SourceEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjectManager.Api.Domain.Entity", null)
+                        .WithMany()
+                        .HasForeignKey("TargetEntityId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

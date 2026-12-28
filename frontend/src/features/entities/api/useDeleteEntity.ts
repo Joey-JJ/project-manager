@@ -7,11 +7,18 @@ export function useDeleteEntity(workspaceId: string, typeId: string, entityId: s
   return useMutation({
     mutationFn: () =>
       api.delete(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`),
+    // The page of the entity is still open and would say that it doesn't exist, so nothing about the entity itself is
+    // loaded again here
     onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
-        // Not the entity itself, because its page is still open and would say that it doesn't exist
-        exact: true,
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
+          exact: true,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['workspaces', workspaceId, 'links'],
+          refetchType: 'none',
+        }),
+      ]),
   })
 }

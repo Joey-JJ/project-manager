@@ -4,7 +4,8 @@ import type { Entity } from './api/useEntities'
 
 type Compare<T> = (a: T, b: T) => number
 
-const { compare: compareText } = new Intl.Collator(undefined, { numeric: true })
+/** Follows the user's language, and puts "Phase 2" before "Phase 10". */
+export const { compare: compareText } = new Intl.Collator(undefined, { numeric: true })
 
 const compareNames: Compare<Entity> = (a, b) => compareText(a.name, b.name)
 
