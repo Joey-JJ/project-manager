@@ -18,7 +18,7 @@ Three very different businesses can each model their work on the same platform, 
 
 - Users log in with an account and can create workspaces. Each workspace has its own model and data, separate from the others.
 - There are two roles: a **modeller** can change the model, a **contributor** can only work with the data. Whoever creates a workspace is its modeller.
-- Modellers add members by email address. The person must already have an account.
+- Modellers add members by email address and can change their role. The person must already have an account. A workspace always keeps at least one modeller.
 
 ### Modelling
 

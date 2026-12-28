@@ -1,5 +1,6 @@
 import type { FieldValues, Path, UseFormReturn } from 'react-hook-form'
 import { ApiError } from '@/shared/api/ApiError'
+import { getErrorMessage } from '@/shared/api/getErrorMessage'
 
 /** Shows an API error next to the fields it's about, or above the form if it isn't about a field. */
 export function applyApiError<T extends FieldValues>(form: UseFormReturn<T>, error: Error) {
@@ -12,10 +13,6 @@ export function applyApiError<T extends FieldValues>(form: UseFormReturn<T>, err
   )
 
   if (known.length === 0) {
-    const message =
-      error instanceof ApiError && error.status < 500
-        ? error.message
-        : 'Something went wrong. Try again.'
-    form.setError('root', { message })
+    form.setError('root', { message: getErrorMessage(error) })
   }
 }
