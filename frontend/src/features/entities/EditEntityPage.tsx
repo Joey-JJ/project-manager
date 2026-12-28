@@ -1,6 +1,5 @@
 import { useNavigate, useParams } from 'react-router'
 import { ApiError } from '@/shared/api/ApiError'
-import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'

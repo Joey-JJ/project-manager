@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { Button } from '@/shared/ui/button'
 import { useDeleteEntity } from '../api/useDeleteEntity'
 import type { Entity } from '../api/useEntities'
-import { ConfirmDialog } from './ConfirmDialog'
 
 interface DeleteEntityDialogProps {
   workspaceId: string

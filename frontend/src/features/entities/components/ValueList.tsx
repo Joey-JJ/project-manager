@@ -1,6 +1,6 @@
 import type { Property } from '@/shared/model/useType'
+import { formatValue, type Member } from '@/shared/model/values'
 import type { Entity } from '../api/useEntities'
-import { formatValue, type Member } from '../values'
 
 interface ValueListProps {
   properties: Property[]
