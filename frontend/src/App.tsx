@@ -5,6 +5,9 @@ import { RequireLogin } from '@/features/accounts/components/RequireLogin'
 import { VisitorOnly } from '@/features/accounts/components/VisitorOnly'
 import { LogInPage } from '@/features/accounts/LogInPage'
 import { SignUpPage } from '@/features/accounts/SignUpPage'
+import { CreateEntityPage } from '@/features/entities/CreateEntityPage'
+import { EditEntityPage } from '@/features/entities/EditEntityPage'
+import { EntitiesPage } from '@/features/entities/EntitiesPage'
 import { MembersPage } from '@/features/members/MembersPage'
 import { OptionsPage } from '@/features/types/OptionsPage'
 import { TypePage } from '@/features/types/TypePage'
@@ -54,6 +57,9 @@ const router = createBrowserRouter([
                 element: <WorkspaceLayout />,
                 children: [
                   { index: true, element: <WorkspacePage /> },
+                  { path: 'types/:typeId', element: <EntitiesPage /> },
+                  { path: 'types/:typeId/entities/new', element: <CreateEntityPage /> },
+                  { path: 'types/:typeId/entities/:entityId/edit', element: <EditEntityPage /> },
                   {
                     path: 'settings',
                     element: <RequireModeller />,
