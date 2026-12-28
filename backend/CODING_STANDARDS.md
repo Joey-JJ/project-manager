@@ -25,11 +25,44 @@ ProjectManager.Api/
 
 - One folder per use case, named after what it does: `CreateType`, `GetTypes`, `DeleteProperty`.
 - Slices never use code from another slice. A little duplication between slices is fine.
-- `Domain/` holds logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in.
+- `Domain/` holds the domain types with their own rules, and logic that several slices need, such as checking a property value or finding what's missing from an entity. It doesn't touch the database or HTTP: the handler loads the data and passes it in.
 - `Common/` holds technical code only, never business logic.
 - Nothing may be specific to one industry or use case. That belongs in the workspace's model.
 
 Use the terms from [the glossary](../docs/glossary.md). In C#, write `EntityType` in full, because `Type` clashes with `System.Type`.
+
+## Domain types
+
+Domain types protect their own rules, so an object that exists is always valid.
+
+```csharp
+public class EntityType
+{
+    public const int NameMaxLength = 100;
+
+    public EntityType(Guid workspaceId, string name)
+    {
+        WorkspaceId = workspaceId;
+        Name = Guard.Text(name, NameMaxLength);
+    }
+
+    // For EF Core, which fills in the properties right after this
+    private EntityType() => Name = null!;
+
+    public Guid Id { get; private set; }
+    public Guid WorkspaceId { get; private set; }
+    public string Name { get; private set; }
+
+    public void Rename(string name) => Name = Guard.Text(name, NameMaxLength);
+}
+```
+
+- Create them through a constructor and change them through methods named after what happens. Setters are private.
+- Define each limit once, as a constant on the domain type. Requests and the database setup refer to it.
+- A broken rule throws, because the request should have been validated already. That makes it a bug.
+- Return a `Result` instead when the outcome depends on the workspace's model, such as whether a value fits its property type.
+- Rules that need other data, such as a unique name, stay in the handler. Compare with the domain type's value, not with the request's: the domain type may have changed it, for example by removing spaces.
+- `User` is an exception. It inherits from ASP.NET Core Identity, which has public setters, checks some rules only when it saves, and sets its own column lengths.
 
 ## Commands and queries
 
@@ -54,7 +87,7 @@ public static class CreateTypeEndpoint
                 CreateTypeHandler handler,
                 CancellationToken ct) =>
             {
-                var command = new CreateTypeCommand(workspaceId, request.Name, request.Description);
+                var command = new CreateTypeCommand(workspaceId, request.Name);
                 var result = await handler.Handle(command, ct);
                 return result.ToHttpResult();
             })
@@ -66,6 +99,7 @@ public static class CreateTypeEndpoint
 ```
 
 - Routes start with `/api` and use plural nouns.
+- Every endpoint requires login by default. Only add `AllowAnonymous()` when a visitor really needs the endpoint.
 - Give every endpoint a name and declare its responses. The front end's types are generated from this.
 
 ## Handlers
@@ -77,13 +111,14 @@ public class CreateTypeHandler(AppDbContext db)
 {
     public async Task<Result<CreateTypeResponse>> Handle(CreateTypeCommand command, CancellationToken ct)
     {
+        var type = new EntityType(command.WorkspaceId, command.Name);
+
         var nameTaken = await db.EntityTypes.AnyAsync(
-            t => t.WorkspaceId == command.WorkspaceId && t.Name == command.Name, ct);
+            t => t.WorkspaceId == type.WorkspaceId && t.Name == type.Name, ct);
 
         if (nameTaken)
             return Error.Conflict("A type with this name already exists.");
 
-        var type = new EntityType(command.WorkspaceId, command.Name, command.Description);
         db.EntityTypes.Add(type);
         await db.SaveChangesAsync(ct);
 
@@ -97,7 +132,7 @@ public class CreateTypeHandler(AppDbContext db)
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
 - Never return a database class from the API.
-- Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api` (run `dotnet tool restore` once first).
+- Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api -o Common/Database/Migrations` (run `dotnet tool restore` once first), followed by `dotnet format`, because the generated code doesn't follow our style.
 - Always filter workspace data by workspace, so data can't leak between workspaces.
 
 ## Errors
@@ -120,14 +155,13 @@ public class CreateTypeHandler(AppDbContext db)
 
 | What | Where |
 |---|---|
-| Required fields, lengths, ranges | Attributes on the request, checked by .NET's built-in validation |
+| Rules of a domain type, such as required fields and lengths | The domain type itself. Attributes on the request repeat them with a clear message per field, using the same constants |
 | Checks that need data, such as a unique name | The handler |
 | Values of an entity's properties | Shared code in `Domain/` |
 
 ```csharp
 public record CreateTypeRequest(
-    [Required, MaxLength(100)] string Name,
-    [MaxLength(500)] string? Description);
+    [Required, MaxLength(EntityType.NameMaxLength)] string Name);
 ```
 
 ## Code style
