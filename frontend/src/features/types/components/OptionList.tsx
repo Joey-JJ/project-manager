@@ -1,4 +1,4 @@
-import { ApiError } from '@/shared/api/ApiError'
+import { getErrorMessage } from '@/shared/api/getErrorMessage'
 import { useReorderOptions } from '../api/useReorderOptions'
 import type { Option } from '../api/useType'
 import { OptionListItem } from './OptionListItem'
@@ -25,9 +25,7 @@ export function OptionList({ workspaceId, typeId, propertyId, options }: OptionL
     <div className="flex flex-col gap-2">
       {error && (
         <p role="alert" className="text-sm text-destructive">
-          {error instanceof ApiError && error.status < 500
-            ? error.message
-            : 'Something went wrong. Try again.'}
+          {getErrorMessage(error)}
         </p>
       )}
       <ol className="divide-y rounded-lg border">

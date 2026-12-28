@@ -1,11 +1,12 @@
+import { Controller } from 'react-hook-form'
 import { useNavigate } from 'react-router'
+import { FieldLayout } from '@/shared/forms/FieldLayout'
 import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
-import { NativeSelectOption } from '@/shared/ui/native-select'
 import { useCreateProperty, type CreatePropertyRequest } from '../api/useCreateProperty'
 import { propertyTypes } from '../propertyTypes'
 import { FormDialog } from './FormDialog'
-import { SelectField } from './SelectField'
+import { PropertyTypeSelect } from './PropertyTypeSelect'
 
 interface CreatePropertyDialogProps {
   workspaceId: string
@@ -40,18 +41,25 @@ export function CreatePropertyDialog({ workspaceId, typeId }: CreatePropertyDial
               validate: (name) => name.trim() !== '' || 'Enter a name.',
             })}
           />
-          <SelectField
-            label="Property type"
-            hint={`${propertyTypes[form.watch('propertyType')].description} You can't change the property type later.`}
-            error={form.formState.errors.propertyType?.message}
-            {...form.register('propertyType')}
-          >
-            {Object.entries(propertyTypes).map(([propertyType, { label }]) => (
-              <NativeSelectOption key={propertyType} value={propertyType}>
-                {label}
-              </NativeSelectOption>
-            ))}
-          </SelectField>
+          <Controller
+            control={form.control}
+            name="propertyType"
+            render={({ field, fieldState }) => (
+              <FieldLayout
+                label="Property type"
+                hint={`${propertyTypes[field.value].description} You can't change the property type later.`}
+                error={fieldState.error?.message}
+              >
+                {(layoutProps) => (
+                  <PropertyTypeSelect
+                    {...layoutProps}
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                )}
+              </FieldLayout>
+            )}
+          />
         </>
       )}
     </FormDialog>

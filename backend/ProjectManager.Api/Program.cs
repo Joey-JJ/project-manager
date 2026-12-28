@@ -5,6 +5,7 @@ using ProjectManager.Api.Common.Auth;
 using ProjectManager.Api.Common.Database;
 using ProjectManager.Api.Features.Accounts;
 using ProjectManager.Api.Features.Health;
+using ProjectManager.Api.Features.Members;
 using ProjectManager.Api.Features.Types;
 using ProjectManager.Api.Features.Workspaces;
 
@@ -22,6 +23,7 @@ builder.Services.AddAuth(builder.Environment);
 
 builder.Services.AddAccountsFeature();
 builder.Services.AddHealthFeature();
+builder.Services.AddMembersFeature();
 builder.Services.AddTypesFeature();
 builder.Services.AddWorkspacesFeature();
 
@@ -46,6 +48,7 @@ app.UseWorkspaceAccess();
 
 app.MapAccountsFeature();
 app.MapHealthFeature();
+app.MapMembersFeature();
 app.MapTypesFeature();
 app.MapWorkspacesFeature();
 

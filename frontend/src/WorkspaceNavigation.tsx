@@ -11,11 +11,12 @@ export function WorkspaceNavigation() {
         Home
       </NavigationItem>
       {role === 'modeller' && (
-        <div role="group" aria-labelledby="settings" className="mt-4 flex flex-col gap-1">
-          <p id="settings" className="px-2.5 text-xs font-medium text-muted-foreground">
+        <div role="group" aria-labelledby="settings-navigation" className="mt-4 flex flex-col gap-1">
+          <p id="settings-navigation" className="px-2.5 text-xs font-medium text-muted-foreground">
             Settings
           </p>
           <NavigationItem to={`/workspaces/${id}/settings/types`}>Types</NavigationItem>
+          <NavigationItem to={`/workspaces/${id}/settings/members`}>Members</NavigationItem>
         </div>
       )}
     </nav>
