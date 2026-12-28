@@ -1,4 +1,4 @@
-import { Button } from '@/shared/ui/button'
+import { LoadStatus } from '@/shared/components/LoadStatus'
 
 interface SessionCheckProps {
   failed: boolean
@@ -6,19 +6,10 @@ interface SessionCheckProps {
 }
 
 /** Shown while we don't know yet whether someone is logged in. */
-export function SessionCheck({ failed, onRetry }: SessionCheckProps) {
+export function SessionCheck(props: SessionCheckProps) {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-6">
-      {failed ? (
-        <>
-          <p role="alert">Can't reach the server.</p>
-          <Button onClick={onRetry}>Try again</Button>
-        </>
-      ) : (
-        <p role="status" className="text-muted-foreground">
-          Loading…
-        </p>
-      )}
+    <main className="flex min-h-svh flex-col items-center justify-center px-6">
+      <LoadStatus {...props} />
     </main>
   )
 }

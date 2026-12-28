@@ -1,10 +1,10 @@
 import { useForm } from 'react-hook-form'
 import { Link, useLocation } from 'react-router'
+import { applyApiError } from '@/shared/forms/applyApiError'
+import { FormField } from '@/shared/forms/FormField'
 import { Button } from '@/shared/ui/button'
 import { useLogIn, type LogInRequest } from './api/useLogIn'
-import { applyApiError } from './applyApiError'
 import { AccountFormLayout } from './components/AccountFormLayout'
-import { FormField } from './components/FormField'
 
 export function LogInPage() {
   const { search } = useLocation()

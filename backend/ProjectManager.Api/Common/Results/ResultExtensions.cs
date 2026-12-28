@@ -8,7 +8,7 @@ public static class ResultExtensions
     public static IResult ToHttpResult(this Result<Done> result) =>
         result.Match(_ => TypedResults.NoContent(), ToProblem);
 
-    private static IResult ToProblem(Error error) =>
+    public static IResult ToProblem(this Error error) =>
         TypedResults.Problem(
             detail: error.Message,
             statusCode: error.Kind switch

@@ -92,14 +92,20 @@ public static class CreateTypeEndpoint
                 return result.ToHttpResult();
             })
             .WithName("CreateType")
+            .RequireModeller()
             .Produces<CreateTypeResponse>()
             .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
 }
 ```
 
 - Routes start with `/api` and use plural nouns.
 - Every endpoint requires login by default. Only add `AllowAnonymous()` when a visitor really needs the endpoint.
+- Everything in a workspace has a route that starts with `/api/workspaces/{workspaceId:guid}`. Always use that parameter name: `UseWorkspaceAccess` recognises it and answers 404 to anyone who isn't a member of the workspace.
+- Add `RequireModeller()` to endpoints that change the model or manage members. It answers 403 to contributors.
+- Enums are sent as text in camel case, such as `"modeller"`.
 - Give every endpoint a name and declare its responses. The front end's types are generated from this.
 
 ## Handlers
@@ -129,11 +135,12 @@ public class CreateTypeHandler(AppDbContext db)
 
 ## Data access
 
+- Each table has its own setup in `Common/Database/Configurations/`, which is picked up automatically.
 - Handlers use `AppDbContext` directly. We don't add repositories.
 - Queries use `AsNoTracking()` and select straight into a response object.
 - Never return a database class from the API.
 - Add migrations with `dotnet ef migrations add <Name> --project ProjectManager.Api -o Common/Database/Migrations` (run `dotnet tool restore` once first), followed by `dotnet format`, because the generated code doesn't follow our style.
-- Always filter workspace data by workspace, so data can't leak between workspaces.
+- Always filter workspace data by workspace, so data can't leak between workspaces. This also goes for IDs in the rest of the route or in the request: being a member of the workspace in the route says nothing about those.
 
 ## Errors
 

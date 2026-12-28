@@ -1,20 +1,27 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using ProjectManager.Api.Common.Auth;
 using ProjectManager.Api.Common.Database;
 using ProjectManager.Api.Features.Accounts;
 using ProjectManager.Api.Features.Health;
+using ProjectManager.Api.Features.Workspaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddValidation();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(
+        new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false)));
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
 builder.Services.AddAuth(builder.Environment);
 
 builder.Services.AddAccountsFeature();
 builder.Services.AddHealthFeature();
+builder.Services.AddWorkspacesFeature();
 
 var app = builder.Build();
 
@@ -33,8 +40,10 @@ else
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseWorkspaceAccess();
 
 app.MapAccountsFeature();
 app.MapHealthFeature();
+app.MapWorkspacesFeature();
 
 app.Run();
