@@ -38,6 +38,10 @@ export function RuleFields({ form, workspaceId, types, relationships }: RuleFiel
     relationship ? getLinkedType(relationship, side).typeId : '',
   )
 
+  const hasNothingToRequire =
+    type.data?.properties.length === 0 &&
+    !relationships.some(({ source, target }) => [source.typeId, target.typeId].includes(typeId))
+
   const property = type.data?.properties.find(({ id }) => id === propertyId)
   const conditionProperty = linkedType.data?.properties.find(({ id }) => id === conditionPropertyId)
   const failed = [type, linkedType].find((query) => query.isError)
@@ -94,6 +98,11 @@ export function RuleFields({ form, workspaceId, types, relationships }: RuleFiel
           render={({ field, fieldState }) => (
             <FieldLayout
               label="must have"
+              hint={
+                hasNothingToRequire
+                  ? `${type.data.name} has no properties or relationships yet. Add one first.`
+                  : undefined
+              }
               error={(fieldState.error ?? form.formState.errors.relationshipId)?.message}
             >
               {(layoutProps) => (
