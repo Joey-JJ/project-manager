@@ -10,6 +10,8 @@ export function useCreateLink(workspaceId: string) {
   const loadLinksAndGapsAgain = () => {
     // Saving doesn't wait for the gaps
     void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+    // The page of the entity stays open, and a new gap can be about a rule that isn't loaded yet
+    void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] })
     return queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] })
   }
 

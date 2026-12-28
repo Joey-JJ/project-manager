@@ -76,6 +76,8 @@ export function EntityPage() {
   const rules = rulesQuery.data.rules.filter((rule) => rule.typeId === type.id)
   const { gaps } = gapsQuery.data
   const unmetRules = rules.filter((rule) => gaps.some((gap) => gap.ruleId === rule.id))
+  // Without rules, nothing says what complete means for this type
+  const isComplete = rules.length > 0 && gaps.length === 0
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -96,8 +98,7 @@ export function EntityPage() {
           </div>
         </div>
       </div>
-      {/* Without rules, nothing says what complete means for this type */}
-      {rules.length > 0 && (
+      {(unmetRules.length > 0 || isComplete) && (
         <EntityGaps typeName={typeName} unmetRules={unmetRules} relationships={relationships} />
       )}
       <section aria-labelledby="properties" className="flex flex-col gap-4">

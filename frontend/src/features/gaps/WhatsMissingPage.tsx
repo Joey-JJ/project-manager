@@ -25,7 +25,7 @@ export function WhatsMissingPage() {
           Everything that still needs attention, according to the rules of this workspace.
         </p>
       </div>
-      {types && rules.data && relationships.data ? (
+      {gaps.data && types && rules.data && relationships.data ? (
         <>
           {rules.data.rules.length === 0 && (
             <ModelHint
@@ -36,7 +36,7 @@ export function WhatsMissingPage() {
               yet.
             </ModelHint>
           )}
-          {rules.data.rules.length > 0 && types.length === 0 && (
+          {rules.data.rules.length > 0 && gaps.data.gaps.length === 0 && (
             <div className="flex items-start gap-3 rounded-lg border px-4 py-6">
               <CircleCheckIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
               <div>
