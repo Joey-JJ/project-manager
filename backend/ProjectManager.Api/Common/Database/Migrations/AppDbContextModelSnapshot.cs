@@ -87,27 +87,6 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("ProjectManager.Api.Domain.Entity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("EntityTypeId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("EntityTypeId");
-
-                    b.ToTable("Entities");
-                });
-
             modelBuilder.Entity("ProjectManager.Api.Domain.EntityType", b =>
                 {
                     b.Property<Guid>("Id")
@@ -128,7 +107,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasIndex("WorkspaceId", "Name")
                         .IsUnique();
 
-                    b.ToTable("EntityTypes");
+                    b.ToTable("EntityTypes", (string)null);
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.Member", b =>
@@ -148,7 +127,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Members");
+                    b.ToTable("Members", (string)null);
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.Option", b =>
@@ -174,7 +153,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasIndex("PropertyId", "Name")
                         .IsUnique();
 
-                    b.ToTable("Options");
+                    b.ToTable("Options", (string)null);
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.Property", b =>
@@ -202,7 +181,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasIndex("EntityTypeId", "Name")
                         .IsUnique();
 
-                    b.ToTable("Properties");
+                    b.ToTable("Properties", (string)null);
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.User", b =>
@@ -276,47 +255,6 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("ProjectManager.Api.Domain.Value", b =>
-                {
-                    b.Property<Guid>("EntityId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("PropertyId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateOnly?>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<decimal?>("Number")
-                        .HasColumnType("numeric");
-
-                    b.Property<Guid?>("OptionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Text")
-                        .HasMaxLength(10000)
-                        .HasColumnType("character varying(10000)");
-
-                    b.Property<Guid?>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("YesNo")
-                        .HasColumnType("boolean");
-
-                    b.HasKey("EntityId", "PropertyId");
-
-                    b.HasIndex("OptionId");
-
-                    b.HasIndex("PropertyId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Values", t =>
-                        {
-                            t.HasCheckConstraint("CK_Values_ExactlyOneFilledIn", "num_nonnulls(\"Text\", \"Number\", \"Date\", \"YesNo\", \"OptionId\", \"UserId\") = 1");
-                        });
-                });
-
             modelBuilder.Entity("ProjectManager.Api.Domain.Workspace", b =>
                 {
                     b.Property<Guid>("Id")
@@ -330,7 +268,7 @@ namespace ProjectManager.Api.Common.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Workspaces");
+                    b.ToTable("Workspaces", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
@@ -356,15 +294,6 @@ namespace ProjectManager.Api.Common.Database.Migrations
                     b.HasOne("ProjectManager.Api.Domain.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("ProjectManager.Api.Domain.Entity", b =>
-                {
-                    b.HasOne("ProjectManager.Api.Domain.EntityType", null)
-                        .WithMany()
-                        .HasForeignKey("EntityTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -409,36 +338,6 @@ namespace ProjectManager.Api.Common.Database.Migrations
                         .HasForeignKey("EntityTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("ProjectManager.Api.Domain.Value", b =>
-                {
-                    b.HasOne("ProjectManager.Api.Domain.Entity", null)
-                        .WithMany("Values")
-                        .HasForeignKey("EntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ProjectManager.Api.Domain.Option", null)
-                        .WithMany()
-                        .HasForeignKey("OptionId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("ProjectManager.Api.Domain.Property", null)
-                        .WithMany()
-                        .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ProjectManager.Api.Domain.User", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
-                });
-
-            modelBuilder.Entity("ProjectManager.Api.Domain.Entity", b =>
-                {
-                    b.Navigation("Values");
                 });
 
             modelBuilder.Entity("ProjectManager.Api.Domain.EntityType", b =>
