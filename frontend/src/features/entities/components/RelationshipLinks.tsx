@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { RelationshipSentence } from '@/shared/components/RelationshipSentence'
+import { compareText } from '@/shared/lib/compareText'
 import type { LinkDetails } from '../api/useLinks'
 import { getOtherSide, toSentenceAboutEntity, type RelationshipSide } from '../relationshipSides'
-import { compareText } from '../sorting'
 import { CreateLinkDialog } from './CreateLinkDialog'
 import { LinkListItem } from './LinkListItem'
 

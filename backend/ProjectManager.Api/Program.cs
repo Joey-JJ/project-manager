@@ -5,6 +5,7 @@ using ProjectManager.Api.Common.Auth;
 using ProjectManager.Api.Common.Database;
 using ProjectManager.Api.Features.Accounts;
 using ProjectManager.Api.Features.Entities;
+using ProjectManager.Api.Features.Gaps;
 using ProjectManager.Api.Features.Health;
 using ProjectManager.Api.Features.Members;
 using ProjectManager.Api.Features.Relationships;
@@ -30,6 +31,7 @@ builder.Services.AddAuth(builder.Environment);
 
 builder.Services.AddAccountsFeature();
 builder.Services.AddEntitiesFeature();
+builder.Services.AddGapsFeature();
 builder.Services.AddHealthFeature();
 builder.Services.AddMembersFeature();
 builder.Services.AddRelationshipsFeature();
@@ -58,6 +60,7 @@ app.UseWorkspaceAccess();
 
 app.MapAccountsFeature();
 app.MapEntitiesFeature();
+app.MapGapsFeature();
 app.MapHealthFeature();
 app.MapMembersFeature();
 app.MapRelationshipsFeature();

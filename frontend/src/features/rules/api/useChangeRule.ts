@@ -10,7 +10,10 @@ export function useChangeRule(workspaceId: string, ruleId: string) {
   return useMutation({
     mutationFn: (request: ChangeRuleRequest) =>
       api.put(`/workspaces/${workspaceId}/rules/${ruleId}`, request),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] }),
+    onSuccess: () => {
+      // Saving doesn't wait for the gaps
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+      return queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'rules'] })
+    },
   })
 }

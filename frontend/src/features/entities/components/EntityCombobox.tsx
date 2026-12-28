@@ -1,4 +1,5 @@
 import { useState, type Ref } from 'react'
+import { compareText } from '@/shared/lib/compareText'
 import {
   Combobox,
   ComboboxContent,
@@ -8,7 +9,6 @@ import {
   ComboboxList,
 } from '@/shared/ui/combobox'
 import type { Entity } from '../api/useEntities'
-import { compareText } from '../sorting'
 
 // Enough to look through. Typing part of a name finds the others.
 const maxShown = 50

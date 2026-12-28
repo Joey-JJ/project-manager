@@ -11,13 +11,16 @@ export function useUpdateEntity(workspaceId: string, typeId: string, entityId: s
   return useMutation({
     mutationFn: (request: UpdateEntityRequest) =>
       api.patch(`/workspaces/${workspaceId}/types/${typeId}/entities/${entityId}`, request),
-    onSuccess: () =>
-      Promise.all([
+    onSuccess: () => {
+      // Also those of other entities, because a condition can be about these values. Saving doesn't wait for them.
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+      return Promise.all([
         queryClient.invalidateQueries({
           queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
         }),
         // These show the names of the linked entities
         queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'links'] }),
-      ]),
+      ])
+    },
   })
 }

@@ -1,5 +1,5 @@
+import type { Rule } from '@/shared/model/useRules'
 import type { CreateRuleRequest } from './api/useCreateRule'
-import type { Rule } from './api/useRules'
 
 /** The parts of a rule while it's being put together. Everything that isn't chosen is empty. */
 export interface RuleFormValues {

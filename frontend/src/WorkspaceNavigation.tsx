@@ -1,3 +1,4 @@
+import { GapCount } from '@/features/gaps/components/GapCount'
 import { NavigationItem } from '@/shared/components/NavigationItem'
 import { useTypes } from '@/shared/model/useTypes'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
@@ -11,6 +12,11 @@ export function WorkspaceNavigation() {
     <nav aria-label="Workspace" className="flex flex-col gap-1">
       <NavigationItem to={`/workspaces/${id}`} end>
         Home
+      </NavigationItem>
+      <NavigationItem to={`/workspaces/${id}/whats-missing`}>
+        <span className="flex items-center justify-between gap-2">
+          What's missing <GapCount workspaceId={id} />
+        </span>
       </NavigationItem>
       {data && data.types.length > 0 && (
         <div role="group" aria-labelledby="data-navigation" className="mt-4 flex flex-col gap-1">

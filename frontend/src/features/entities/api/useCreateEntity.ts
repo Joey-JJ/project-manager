@@ -14,9 +14,12 @@ export function useCreateEntity(workspaceId: string, typeId: string) {
         `/workspaces/${workspaceId}/types/${typeId}/entities`,
         request,
       ),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      // Saving doesn't wait for the gaps
+      void queryClient.invalidateQueries({ queryKey: ['workspaces', workspaceId, 'gaps'] })
+      return queryClient.invalidateQueries({
         queryKey: ['workspaces', workspaceId, 'types', typeId, 'entities'],
-      }),
+      })
+    },
   })
 }
