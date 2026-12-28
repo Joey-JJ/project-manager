@@ -1,5 +1,5 @@
 import type { Property } from '@/shared/model/useType'
-import { formatValue, type Member } from '@/shared/model/values'
+import { formatValue, getSelectableValues, type Member } from '@/shared/model/values'
 
 /** A filter on entities that have no value for a property. */
 export const noValueFilter = 'none'
@@ -20,7 +20,10 @@ export function containsText(text: string, filter: string) {
   return text.toLocaleLowerCase().includes(filter.trim().toLocaleLowerCase())
 }
 
-/** Whether a value fits a filter that isn't empty. */
+/**
+ * Whether a value fits a filter that isn't empty. Every value fits a filter on an option that was deleted, because the
+ * URL can still contain it.
+ */
 export function matchesFilter(
   property: Property,
   value: string | undefined,
@@ -44,7 +47,10 @@ export function matchesFilter(
     case 'yesNo':
     case 'choice':
     case 'person':
-      return filter === noValueFilter ? value === undefined : value === filter
+      return filter === noValueFilter
+        ? value === undefined
+        : value === filter ||
+            !getSelectableValues(property, members)?.some((selectable) => selectable.value === filter)
     default:
       return value !== undefined && containsText(formatValue(property, value, members), filter)
   }

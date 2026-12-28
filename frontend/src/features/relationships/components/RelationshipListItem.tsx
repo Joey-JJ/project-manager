@@ -1,5 +1,6 @@
 import { RelationshipSentence } from '@/shared/components/RelationshipSentence'
 import type { Relationship } from '@/shared/model/useRelationships'
+import { DeleteRelationshipDialog } from './DeleteRelationshipDialog'
 import { RenameRelationshipDialog } from './RenameRelationshipDialog'
 
 interface RelationshipListItemProps {
@@ -22,7 +23,10 @@ export function RelationshipListItem({ workspaceId, relationship }: Relationship
           )}
         </p>
       </div>
-      <RenameRelationshipDialog workspaceId={workspaceId} relationship={relationship} />
+      <div className="flex shrink-0 gap-2">
+        <RenameRelationshipDialog workspaceId={workspaceId} relationship={relationship} />
+        <DeleteRelationshipDialog workspaceId={workspaceId} relationship={relationship} />
+      </div>
     </li>
   )
 }

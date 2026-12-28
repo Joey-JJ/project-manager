@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import { cn } from '@/shared/lib/utils'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { buttonVariants } from '@/shared/ui/button'
-import { typeNameInSentence } from '../typeNameInSentence'
 
 interface TypeHeaderProps {
   name: string

@@ -24,8 +24,6 @@ export function OptionsPage() {
   if (property?.propertyType !== 'choice')
     return <NotFoundMessage what="choice property" typesPath={typesPath} />
 
-  const ids = { workspaceId, typeId, propertyId }
-
   return (
     <div className="flex max-w-3xl flex-col gap-6">
       <UpLink to={`${typesPath}/${typeId}`}>{type.name}</UpLink>
@@ -38,9 +36,14 @@ export function OptionsPage() {
       {property.options.length === 0 ? (
         <p className="text-muted-foreground">This property has no options yet.</p>
       ) : (
-        <OptionList {...ids} options={property.options} />
+        <OptionList
+          workspaceId={workspaceId}
+          typeId={typeId}
+          typeName={type.name}
+          property={property}
+        />
       )}
-      <CreateOptionForm {...ids} />
+      <CreateOptionForm workspaceId={workspaceId} typeId={typeId} propertyId={propertyId} />
     </div>
   )
 }

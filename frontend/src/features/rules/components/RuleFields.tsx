@@ -1,15 +1,15 @@
 import { Controller, useWatch, type UseFormReturn } from 'react-hook-form'
 import type { components } from '@/shared/api/schema'
 import { LoadStatus } from '@/shared/components/LoadStatus'
+import { RuleSentence } from '@/shared/components/RuleSentence'
 import { TypeSelect } from '@/shared/components/TypeSelect'
 import { FieldLayout } from '@/shared/forms/FieldLayout'
+import { getLinkedType, type ReadableRule } from '@/shared/model/readRule'
 import type { Relationship } from '@/shared/model/useRelationships'
 import { useType } from '@/shared/model/useType'
-import { getLinkedType, type ReadableRule } from '../readRule'
 import { emptyRule, type RuleFormValues } from '../ruleFormValues'
 import { ConditionFields } from './ConditionFields'
 import { RequiredSelect } from './RequiredSelect'
-import { RuleSentence } from './RuleSentence'
 
 interface RuleFieldsProps {
   form: UseFormReturn<RuleFormValues>

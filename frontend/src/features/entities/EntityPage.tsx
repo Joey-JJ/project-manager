@@ -4,6 +4,7 @@ import { LoadStatus } from '@/shared/components/LoadStatus'
 import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'
 import { cn } from '@/shared/lib/utils'
+import { typeNameInSentence } from '@/shared/model/typeNameInSentence'
 import { useRelationships } from '@/shared/model/useRelationships'
 import { useType } from '@/shared/model/useType'
 import { buttonVariants } from '@/shared/ui/button'
@@ -15,7 +16,6 @@ import { DeleteEntityDialog } from './components/DeleteEntityDialog'
 import { RelationshipLinks } from './components/RelationshipLinks'
 import { ValueList } from './components/ValueList'
 import { getLinksOnSide, getRelationshipSides } from './relationshipSides'
-import { typeNameInSentence } from './typeNameInSentence'
 
 /** One entity with its values, and what it's linked to on both sides of every relationship. */
 export function EntityPage() {

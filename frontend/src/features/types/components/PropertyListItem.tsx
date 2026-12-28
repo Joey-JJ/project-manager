@@ -4,15 +4,22 @@ import type { Property } from '@/shared/model/useType'
 import { Button, buttonVariants } from '@/shared/ui/button'
 import { useRenameProperty } from '../api/useRenameProperty'
 import { propertyTypes } from '../propertyTypes'
+import { DeletePropertyDialog } from './DeletePropertyDialog'
 import { NameDialog } from './NameDialog'
 
 interface PropertyListItemProps {
   workspaceId: string
   typeId: string
+  typeName: string
   property: Property
 }
 
-export function PropertyListItem({ workspaceId, typeId, property }: PropertyListItemProps) {
+export function PropertyListItem({
+  workspaceId,
+  typeId,
+  typeName,
+  property,
+}: PropertyListItemProps) {
   const renameProperty = useRenameProperty(workspaceId, typeId, property.id)
   const isChoice = property.propertyType === 'choice'
   const options = property.options.map((option) => option.name).join(', ')
@@ -46,6 +53,12 @@ export function PropertyListItem({ workspaceId, typeId, property }: PropertyList
           submitLabel="Rename"
           name={property.name}
           onSubmit={renameProperty.mutateAsync}
+        />
+        <DeletePropertyDialog
+          workspaceId={workspaceId}
+          typeId={typeId}
+          typeName={typeName}
+          property={property}
         />
       </div>
     </li>

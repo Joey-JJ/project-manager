@@ -19,6 +19,9 @@ interface ConfirmDialogProps {
   /** What will be lost. */
   children: ReactNode
   confirmLabel: string
+  /** False as long as it isn't clear yet what will be lost. */
+  canConfirm?: boolean
+  onOpenChange?: (isOpen: boolean) => void
   /** The dialog closes when this succeeds, and shows the error when it fails. */
   onConfirm: () => Promise<unknown>
 }
@@ -29,18 +32,25 @@ export function ConfirmDialog({
   title,
   children,
   confirmLabel,
+  canConfirm = true,
+  onOpenChange,
   onConfirm,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false)
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<Error>()
 
+  const changeOpen = (isOpen: boolean) => {
+    setOpen(isOpen)
+    onOpenChange?.(isOpen)
+  }
+
   const confirm = async () => {
     setIsPending(true)
     setError(undefined)
     try {
       await onConfirm()
-      setOpen(false)
+      changeOpen(false)
     } catch (failure) {
       setError(failure as Error)
     } finally {
@@ -52,7 +62,7 @@ export function ConfirmDialog({
     <AlertDialog
       open={open}
       onOpenChange={(isOpen) => {
-        setOpen(isOpen)
+        changeOpen(isOpen)
         setError(undefined)
       }}
     >
@@ -60,7 +70,10 @@ export function ConfirmDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="wrap-anywhere">{title}</AlertDialogTitle>
-          <AlertDialogDescription className="wrap-anywhere">{children}</AlertDialogDescription>
+          {/* Not a paragraph, because it can contain lists */}
+          <AlertDialogDescription render={<div />} className="wrap-anywhere">
+            {children}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         {error && (
           <p role="alert" className="text-sm text-destructive">
@@ -72,7 +85,7 @@ export function ConfirmDialog({
           <AlertDialogAction
             variant="destructive"
             size="lg"
-            disabled={isPending}
+            disabled={isPending || !canConfirm}
             onClick={() => void confirm()}
           >
             {confirmLabel}
