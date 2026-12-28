@@ -5,19 +5,22 @@ import { NotFoundMessage } from '@/shared/components/NotFoundMessage'
 import { UpLink } from '@/shared/components/UpLink'
 import { cn } from '@/shared/lib/utils'
 import { useRelationships } from '@/shared/model/useRelationships'
+import { useRules } from '@/shared/model/useRules'
 import { useType } from '@/shared/model/useType'
 import { buttonVariants } from '@/shared/ui/button'
 import { useCurrentWorkspace } from '@/shared/workspace/useCurrentWorkspace'
 import { useMembers } from '@/shared/workspace/useMembers'
 import { useEntity } from './api/useEntity'
+import { useEntityGaps } from './api/useEntityGaps'
 import { useLinks } from './api/useLinks'
 import { DeleteEntityDialog } from './components/DeleteEntityDialog'
+import { EntityGaps } from './components/EntityGaps'
 import { RelationshipLinks } from './components/RelationshipLinks'
 import { ValueList } from './components/ValueList'
 import { getLinksOnSide, getRelationshipSides } from './relationshipSides'
 import { typeNameInSentence } from './typeNameInSentence'
 
-/** One entity with its values, and what it's linked to on both sides of every relationship. */
+/** One entity with its gaps and values, and what it's linked to on both sides of every relationship. */
 export function EntityPage() {
   const { id: workspaceId } = useCurrentWorkspace()
   const { typeId = '', entityId = '' } = useParams()
@@ -26,6 +29,8 @@ export function EntityPage() {
   const entityQuery = useEntity(workspaceId, typeId, entityId)
   const relationshipsQuery = useRelationships(workspaceId)
   const linksQuery = useLinks(workspaceId, entityId)
+  const rulesQuery = useRules(workspaceId)
+  const gapsQuery = useEntityGaps(workspaceId, entityId)
   const homePath = `/workspaces/${workspaceId}`
 
   if (typeQuery.error instanceof ApiError && typeQuery.error.status === 404)
@@ -42,9 +47,19 @@ export function EntityPage() {
     !membersQuery.data ||
     !entityQuery.data ||
     !relationshipsQuery.data ||
-    !linksQuery.data
+    !linksQuery.data ||
+    !rulesQuery.data ||
+    !gapsQuery.data
   ) {
-    const queries = [typeQuery, membersQuery, entityQuery, relationshipsQuery, linksQuery]
+    const queries = [
+      typeQuery,
+      membersQuery,
+      entityQuery,
+      relationshipsQuery,
+      linksQuery,
+      rulesQuery,
+      gapsQuery,
+    ]
     return (
       <LoadStatus
         failed={queries.some((query) => query.isError)}
@@ -56,7 +71,11 @@ export function EntityPage() {
   const type = typeQuery.data
   const entity = entityQuery.data
   const { links } = linksQuery.data
-  const relationshipSides = getRelationshipSides(relationshipsQuery.data.relationships, type.id)
+  const { relationships } = relationshipsQuery.data
+  const relationshipSides = getRelationshipSides(relationships, type.id)
+  const rules = rulesQuery.data.rules.filter((rule) => rule.typeId === type.id)
+  const { gaps } = gapsQuery.data
+  const unmetRules = rules.filter((rule) => gaps.some((gap) => gap.ruleId === rule.id))
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -77,6 +96,10 @@ export function EntityPage() {
           </div>
         </div>
       </div>
+      {/* Without rules, nothing says what complete means for this type */}
+      {rules.length > 0 && (
+        <EntityGaps typeName={typeName} unmetRules={unmetRules} relationships={relationships} />
+      )}
       <section aria-labelledby="properties" className="flex flex-col gap-4">
         <h2 id="properties" className="text-lg font-semibold">
           Properties
