@@ -47,7 +47,7 @@ function CreateRelationshipFields({ form, types }: CreateRelationshipFieldsProps
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TypeField form={form} types={types} name="sourceTypeId" label="From" />
         <TypeField form={form} types={types} name="targetTypeId" label="To" />
       </div>
