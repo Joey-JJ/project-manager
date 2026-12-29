@@ -11,27 +11,30 @@ An information modelling platform where any business can define its own types, p
 You need Docker, the .NET 10 SDK and Node 22.22 or later.
 
 ```sh
-# Database, on port 5433
+./dev.sh
+```
+
+This starts the database on port 5433, the back end on http://localhost:5205 and the front end on http://localhost:5173. It also installs the packages and brings the database up to date, so run it again after pulling a change. Ctrl+C stops the back end and the front end. The database keeps running until `docker compose down`.
+
+Open http://localhost:5173 and create an account. Once you're logged in, the header shows "Connected" when the front end, back end and database can all reach each other.
+
+To start the parts yourself, such as the back end from your editor to debug it:
+
+```sh
+# Database
 docker compose up -d --wait
 
-# Back end, on http://localhost:5205
+# Back end
 cd backend
 dotnet tool restore
 dotnet restore
 dotnet ef database update --project ProjectManager.Api
 dotnet run --project ProjectManager.Api --launch-profile http
 
-# Front end, on http://localhost:5173 (in a second terminal)
+# Front end (in a second terminal)
 cd frontend
 npm install
 npm run dev
 ```
-
-Open http://localhost:5173 and create an account. Once you're logged in, the header shows "Connected" when the front end, back end and database can all reach each other.
-
-After pulling a change, run these again if needed:
-
-- For a new migration, in `backend`: `dotnet ef database update --project ProjectManager.Api`
-- For a changed `package-lock.json`, in `frontend`: `npm install`
 
 The database password in this repository is only for local development.
