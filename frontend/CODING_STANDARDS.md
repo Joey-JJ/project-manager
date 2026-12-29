@@ -2,7 +2,7 @@
 
 React with TypeScript, built with Vite. The back end has [its own standards](../backend/CODING_STANDARDS.md).
 
-The code in this document shows the pattern to follow. `features/health` is a small working example.
+The code in this document shows the pattern to follow. `features/workspaces` is a small working example.
 
 ## Structure
 
