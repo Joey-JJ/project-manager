@@ -16,7 +16,7 @@ You need Docker, the .NET 10 SDK and Node 22.22 or later.
 
 This starts the database on port 5433, the back end on http://localhost:5205 and the front end on http://localhost:5173. It also installs the packages and brings the database up to date, so run it again after pulling a change. Ctrl+C stops the back end and the front end. The database keeps running until `docker compose down`.
 
-Open http://localhost:5173 and create an account. Once you're logged in, the header shows "Connected" when the front end, back end and database can all reach each other.
+Open http://localhost:5173 and create an account.
 
 To start the parts yourself, such as the back end from your editor to debug it:
 
